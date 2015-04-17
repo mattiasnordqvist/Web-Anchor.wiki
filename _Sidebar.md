@@ -1,4 +1,5 @@
 1. [[Getting started]]  
 2. [[Usage]]  
 2.1 [[GET POST PUT DELETE]]
+2.2 [[Alias attribute]]
 3. [[Customization]]  
