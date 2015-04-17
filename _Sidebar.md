@@ -3,3 +3,4 @@
 2.1 [[GET POST PUT DELETE]]
 2.2 [[Alias attribute]]
 3. [[Customization]]  
+3.1 [[Parameter resolving attributes]]
