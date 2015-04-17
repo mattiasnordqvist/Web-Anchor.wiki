@@ -1,6 +1,6 @@
 The alias attribute can be used to change how a url parameter is named.
 
-Let's say you need to call an url which looks like 
+Let's say you need to call an url which looks like this
 ```
 /api/customer?order-by=name
 ```
