@@ -18,6 +18,7 @@ public interface ICustomerApi
 
 This is where the Alias Attribute comes in handy.
 
+```
 [BaseLocation("api/customer")]
 public interface ICustomerApi
 {
