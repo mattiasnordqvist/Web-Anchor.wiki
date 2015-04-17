@@ -6,7 +6,7 @@
     public interface ICustomerApi
     {
         [Get("/{id}")]
-        Task<HttpResponseMessage> GetCustomer(int id);
+        Task<Customer> GetCustomer(int id);
     }
 
     ....
