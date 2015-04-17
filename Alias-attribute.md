@@ -1,6 +1,9 @@
 The alias attribute can be used to change how a url parameter is named.
 
-Let's say you need to call an url which looks like '/api/customer?order-by=name'
+Let's say you need to call an url which looks like 
+```
+/api/customer?order-by=name
+```
 
 It happens that the dash character is not an allowed character in parameter names in C#, so the following code would not compile.
 
