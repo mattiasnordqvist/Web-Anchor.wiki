@@ -1,3 +1,3 @@
-* Getting started
-* Usage
-* Customization
+[[Getting started]]
+Usage  
+Customization  
