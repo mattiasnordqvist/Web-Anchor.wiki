@@ -24,7 +24,7 @@ public interface ITypicodeApi
 }
 ```
 
-Internet is asynchronous. That is why we return a `Task` of `List<Post>`.
+Internet is asynchronous. That is why you return a `Task` of `List<Post>`.
 
 Now. This interface is used by WebAnchor to generate a HTTP Request. How? 
 
@@ -32,7 +32,7 @@ Like this.
 
 ```csharp
 
-// Create the api. Supply host protocol and domain to tell WebAnchor where this api is located.
+// Create the api. Supply host protocol and domain to tell Web Anchor where this api is located.
 var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
 
 // And call it
@@ -53,7 +53,7 @@ Task<Post> GetPost(int id);
 
 ```
 
-The part of the `GetAttribute` parameter that says `{id}` will be replaced with the value of a method parameter with a matching name. How great? Very great.
+See the part of the `GetAttribute` parameter that says `{id}`? It will be replaced with the value of a method parameter with a matching name. How great? Very great.
 
 ```csharp
 var post = api.GetPost(5).Result;
@@ -61,7 +61,7 @@ var post = api.GetPost(5).Result;
 // -> HTTP GET http://jsonplaceholder.typicode.com/post/5
 ```
 
-Cool. Method parameters can also be used to generate query string parameters. Take a look at how we modify the `GetPosts` signature we created earlier.
+Cool. Method parameters can also be used to generate query string parameters. Take a look at how you can modify the `GetPosts` signature you created earlier.
 
 ```csharp
 [Get("posts")]
