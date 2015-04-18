@@ -41,4 +41,4 @@ The next step is run all the custom set _Parameter Resolver Attributes_ for each
 { Name = "id", Value = 2 }, 
 { Name = "id", Value = 3 }
 ```
-The next step is to match up which parameters are to be used for route segement substitution, querystring or for the request body. In this example we have _type_ which will be used for route segment substitution and _customerIds_ which will be placed in the querystring, since no match exists in the route.
+The next step is to match up which parameters are to be used for route segement substitution, querystring or for the request body. In this example we have _type_ which will be used for route segment substitution and _customerIds_ which will be placed in the querystring, since no match exists in the route. We can also determine that no parameter is decorated with the `[Payload]` -attribute and therefore the request body will be empty. The request is now ready to be issued!
