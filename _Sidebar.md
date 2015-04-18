@@ -8,5 +8,6 @@
 2. [[Digging deep]]  
 3.1 [[Parameters transformation]]  
 3.2 [[Parameter resolving]]  
-3.3 [[Content serialization]]  
-3.4 [[Parameter resolving attributes]]
+3.3 [[Parameter resolving attributes]]  
+3.4 [[Content serialization]]  
+
