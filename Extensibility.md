@@ -2,7 +2,7 @@ We are trying to make Web Anchor as extensible as possible, letting you plug in 
 
 # HttpClient
 
-Web Anchor is after all just a wrapper around the HttpClient provided in .Net. Everytime you call `Api.For<YourApi>("http://yourdomain/")`, a new HttpClient is created. You can access and configure this HttpClient however you'd like.
+Web Anchor is after all just a wrapper around the HttpClient provided by the .Net framework. Everytime you call `Api.For<YourApi>("http://yourdomain/")`, a new HttpClient is created. You can access and configure this HttpClient as you'd like.
 
 ```csharp
 var api = Api.For<ITypicodeApi>("http://yourdomain/", configure: anchor =>
