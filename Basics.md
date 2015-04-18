@@ -38,4 +38,27 @@ var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
 // And call it
 var posts = api.GetPosts().Result;
 
+// -> HTTP GET http://jsonplaceholder.typicode.com/posts
+```
+
+That's nice and all, but how then, would you ask the api for a single `post`, given it's `id`? 
+
+Well, you could use the possibility to substitute parts of your url, with the value of a parameter.
+
+Add another method signature to your `ITypicodeApi` interface.
+
+```csharp
+
+    [Get("post/{id}")]
+    Task<Post> GetPost(int id);
+
+```
+
+The part of the `GetAttribute` parameter that says `{id}` will be replaced with the value of a method parameter with a matching name. How great? Very great.
+
+```csharp
+
+var post = api.GetPost(5).Result;
+
+// -> HTTP GET http://jsonplaceholder.typicode.com/post/5
 ```
