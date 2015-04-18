@@ -74,4 +74,6 @@ var posts = api.GetPosts(2).Result;
 // -> HTTP GET http://jsonplaceholder.typicode.com/posts?userId=2
 ```
 
-Any method parameter that cannot be found as an part of the url enclosed whit `{}`, is translated to a query string parameter.
+Any method parameter that cannot be found as a part of the url enclosed with `{}`, is translated to a query string parameter.
+
+So this would cover the very basics that you need to get started. However, you'll soon realize that there are lots of situations where you will need more granular control. Lucky for you, WebAnchor is designed to be very extensible, and you can easily get to the very core of the http-related stuff for inspection or modification. We'll talk about some built-in stuff in the next section. 
