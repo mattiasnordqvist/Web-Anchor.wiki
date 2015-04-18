@@ -20,7 +20,7 @@ var newPost = new Post
     Body = "Red Cup Starts you up!"
 }
 
-var createdPost = api.CreatePost(newPost);
+api.CreatePost(newPost);
 
 // -> HTTP POST http://jsonplaceholder.typicode.com/posts
 // {
@@ -35,7 +35,9 @@ var createdPost = api.CreatePost(newPost);
 As you can see, the parameter marked with the `[Payload]`-attribute is serialized to a json-object and sent as body with the HTTP Request.
 
 
-#, Put, Delete and PayLoadAttribute
+# Put & Delete
+HTTP Put and HTTP Delete are also supported through their corresponding `[Put]`- and `[Delete]`-attributes.
+
 
 # Exceptions
 
