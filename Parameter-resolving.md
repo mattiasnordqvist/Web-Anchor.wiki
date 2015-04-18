@@ -1,5 +1,4 @@
-## Parameter Resolvers
-These are used when generating url parameters (route segments or query string parameters). By default there are two resolvers used, `DefaultParameterResolver` and `FormattableParameterResolver` and they are all invoked one after the other to generate a url for the request. With this list you can add your own resolvers to the list if there is something specific you would like to do.
+Parameter Resolvers are used when generating url parameters (route segments or query string parameters). By default there are two resolvers used, `DefaultParameterResolver` and `FormattableParameterResolver` and they are all invoked one after the other to generate a url for the request. With this list you can add your own resolvers to the list if there is something specific you would like to do.
 
 ## DefaultParameterResolver
 This resolver is the default resolver and will resolve a parameter value by invoking `ToString()` on the parameter. 
