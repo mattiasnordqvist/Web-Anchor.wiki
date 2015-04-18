@@ -1,0 +1,1 @@
+WebAnchor has a few extension points where you can replace or change the default behavior. The [Parameters transformers](Parameters-transformation) and [Parameter Resolvers](Parameter-resolving) are involved in serializing parameters into route and query string for the request while [Content Serialization](Content-serialization) is involved in serializing the body of the request.
