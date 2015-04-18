@@ -38,10 +38,19 @@ As you can see, the parameter marked with the `[Payload]`-attribute is serialize
 # Put & Delete
 HTTP Put and HTTP Delete are also supported through their corresponding `[Put]`- and `[Delete]`-attributes.
 
+# HttpResponseMessage
+Sometimes you don't want to parse the Http Response content and create an object out of it. Sometimes you just want your normal HTTP code 200 or 404. This is easily achieved by replacing your `Task<Post>` with `Task<HttpResponseMessage>`
+
+```csharp
+[Post("/posts")]
+Task<HttpResponseMessage> CreatePost([Payload] Post post);
+```
+
+This is a powerful feature that gives you full control on how to react on the response.
 
 # Exceptions
 
-# Task<HttpResponseMessage>
+
 
 # Extension points
 
