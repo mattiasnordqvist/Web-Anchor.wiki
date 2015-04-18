@@ -5,3 +5,5 @@
 # Task<HttpResponseMessage>
 
 # Extension points
+
+# Api.Settings
