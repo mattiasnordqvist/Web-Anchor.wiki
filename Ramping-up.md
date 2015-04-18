@@ -1,4 +1,41 @@
-# Post, Put, Delete and PayLoadAttribute
+So you're up and running now know the very basics of to define an interface to create HTTP GET-requests. You'd soon want to POST something, wouldn't you?
+
+# Post
+
+So. Continuing on the Api provided over at http://jsonplaceholder.typicode.com/, extende on the interface you already created and define a signature like this
+
+```csharp
+[Post("/posts")]
+Task<Post> CreatePost([Payload] Post post);
+```
+
+Using this method could look something like this
+```csharp
+var api = Api.For<ITypicodeApi>();
+
+var newPost = new Post
+{
+    UserId = 1,
+    Title = "Red Cup",
+    Body = "Red Cup Starts you up!"
+}
+
+var createdPost = api.CreatePost(newPost);
+
+// -> HTTP POST http://jsonplaceholder.typicode.com/posts
+// {
+//     id: 6764741,
+//     userId: 1,
+//     title: 'Red Cup',
+//     body: 'Red Cup Starts you up!' 
+// }
+ 
+```
+
+As you can see, the parameter marked with the `[Payload]`-attribute is serialized to a json-object and sent as body with the HTTP Request.
+
+
+#, Put, Delete and PayLoadAttribute
 
 # Exceptions
 
