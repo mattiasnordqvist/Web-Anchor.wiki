@@ -1,5 +1,4 @@
-## Parameter List Transformers
-Parameter list transformations are used to transform the parameter list as a whole. Currently there is only one of used by default and that is `ParameterOfListTransformer` which transforms list parameters from one parameter into multiple.
+Parameters transformations are used to transform the parameter list as a whole. Currently there is only one of used by default and that is `ParameterOfListTransformer` which transforms list parameters from one parameter into multiple.
 
 ## Creating your own Custom Parameter List Transformer
 Here is an example of a list transformer that adds an extra parameter to the list and how to plug it in:
