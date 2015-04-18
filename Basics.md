@@ -48,16 +48,14 @@ Well, you could use the possibility to substitute parts of your url, with the va
 Add another method signature to your `ITypicodeApi` interface.
 
 ```csharp
-
-    [Get("post/{id}")]
-    Task<Post> GetPost(int id);
+[Get("post/{id}")]
+Task<Post> GetPost(int id);
 
 ```
 
 The part of the `GetAttribute` parameter that says `{id}` will be replaced with the value of a method parameter with a matching name. How great? Very great.
 
 ```csharp
-
 var post = api.GetPost(5).Result;
 
 // -> HTTP GET http://jsonplaceholder.typicode.com/post/5
@@ -66,8 +64,8 @@ var post = api.GetPost(5).Result;
 Cool. Method parameters can also be used to generate query string parameters. Take a look at how we modify the `GetPosts` signature we created earlier.
 
 ```csharp
-    [Get("posts")]
-    Task<List<Post>> GetPosts(int? userId = null);
+[Get("posts")]
+Task<List<Post>> GetPosts(int? userId = null);
 ```
 
 ```csharp
