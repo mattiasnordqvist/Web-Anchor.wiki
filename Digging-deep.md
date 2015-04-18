@@ -15,9 +15,9 @@ var customers = api.GetCustomers("preferred", new []{ 1, 2, 3 });
 ```
 The request that is made will look like this:  
 `GET http://localhost:1234/api/customer/preferred?id=1&id=2&id=3`
-What has happened under the hood is that base-address stated when creating the api, togeather with route from the `BaseLocation` -attribute and the [Get]-attribute route are all concatenated into a route like  `http://localhost:1234/api/customer/{type}`. The next step is that the invocation parameters are created like 
+What has happened under the hood is that base-address stated when creating the api, togeather with route from the `BaseLocation` -attribute and the `[Get]`-attribute route are all concatenated into a route like  `http://localhost:1234/api/customer/{type}`. The next step is that the invocation parameters are created like 
 ```
-{ Name = "type", Value = null}, 
+{ Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }
 ``` 
 The next step is run all the _Parameters Transformers_. The default one is the `ParameterOfListTransformer` which will split the list parameters: 
@@ -25,12 +25,20 @@ The next step is run all the _Parameters Transformers_. The default one is the `
 { Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }, 
 { Name = "customerIds", Value = null }, 
-{ Name = "customerIds", Value = null }`
+{ Name = "customerIds", Value = null }
 ```
 The next step is run all the _Parameter Resolvers_. The default ones are the `DefaultParameterResolver` and the `FormattableParameterResolver` which will set the parameter values: 
 ```
 { Name = "type", Value = "preferred" }, 
 { Name = "customerIds", Value = 1 }, 
 { Name = "customerIds", Value = 2 }, 
-{ Name = "customerIds", Value = 3 }`
+{ Name = "customerIds", Value = 3 }
 ```
+The next step is run all the custom set _Parameter Resolver Attributes_ for each parameter starting at Api-level, then Method-level and last but not least Parameter level. In this example there is one custom attribute used for the _customerIds_ (`[Alias]`) which will resolve the parameters like this:
+```
+{ Name = "type", Value = "preferred" }, 
+{ Name = "id", Value = 1 }, 
+{ Name = "id", Value = 2 }, 
+{ Name = "id", Value = 3 }
+```
+The next step is to match up which parameters are to be used for route segement substitution, querystring or for the request body. In this example we have _type_ which will be used for route segment substitution and _customerIds_ which will be placed in the querystring, since no match exists in the route.
