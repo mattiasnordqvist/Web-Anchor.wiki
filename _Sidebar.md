@@ -1,6 +1,6 @@
 1. [[Getting started]]  
 1.1 [[Basics]]  
-1.2 [[GET POST PUT DELETE]]
+1.2 [[Ramping up]]
 2. Features  
 2.1 [[Base location]]  
 2.2 [[Alias attribute]]  
