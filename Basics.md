@@ -76,4 +76,4 @@ var posts = api.GetPosts(2).Result;
 // -> HTTP GET http://jsonplaceholder.typicode.com/posts?userId=2
 ```
 
-Any method parameter that cannot be found as an part of the url enclosed whit ´{}´, is considered an query string parameter.
+Any method parameter that cannot be found as an part of the url enclosed whit `{}`, is translated to a query string parameter.
