@@ -1,4 +1,4 @@
-You can implement your own attributes to decorate your parameters. Fact is, that the Alias attribute is implemented in the same way as another customer attribute would be.
+You can implement your own attributes to decorate your parameters. Fact is, that the Alias attribute is implemented in the same way as any other custom attribute would be.
 
 ```
 public class AliasAttribute : ParameterResolverAttribute
