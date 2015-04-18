@@ -1,4 +1,4 @@
-So you're up and running now know the very basics of to define an interface to create HTTP GET-requests. You'd soon want to POST something, wouldn't you?
+So you're up and running now know the very basics on how to define an interface to create HTTP GET-requests. You'd soon want to POST something, wouldn't you?
 
 # Post
 
