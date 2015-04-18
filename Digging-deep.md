@@ -13,3 +13,5 @@ public interface ICustomerApi
 var api = Api.For<ICustomerApi>("http://localhost:1234");
 var customers = api.GetCustomers("preferred", new []{ 1, 2, 3 });
 ```
+The request that is made will look like this:  
+`GET http://localhost:1234/api/customer/preferred?id=1&id=2&id=3`
