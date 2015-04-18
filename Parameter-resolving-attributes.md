@@ -1,6 +1,6 @@
-You can implement your own attributes to decorate your parameters. Fact is, that the Alias attribute is implemented in the same way as any other custom attribute would be.
+Parameter resolving as introduced in [[Parameter resolvers]] is powerful but a bit blunt as they affect all parameters. Another way to use parameter resolvers is to implement them as parameters and decorate them on an API-level, method level or even at parameter level. Fact is, that the Alias attribute is implemented in the same way as any other custom attribute would be.
 
-```
+```csharp
 public class AliasAttribute : ParameterResolverAttribute
 {
     private readonly string _alias;
