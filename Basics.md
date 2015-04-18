@@ -62,3 +62,18 @@ var post = api.GetPost(5).Result;
 
 // -> HTTP GET http://jsonplaceholder.typicode.com/post/5
 ```
+
+Cool. Method parameters can also be used to generate query string parameters. Take a look at how we modify the `GetPosts` signature we created earlier.
+
+```csharp
+    [Get("posts")]
+    Task<List<Post>> GetPosts(int? userId = null);
+```
+
+```csharp
+var posts = api.GetPosts(2).Result;
+
+// -> HTTP GET http://jsonplaceholder.typicode.com/posts?userId=2
+```
+
+Any method parameter that cannot be found as an part of the url enclosed whit ´{}´, is considered an query string parameter.
