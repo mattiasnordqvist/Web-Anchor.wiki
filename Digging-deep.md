@@ -12,9 +12,8 @@ public interface ICustomerApi
 
 var api = Api.For<ICustomerApi>("http://localhost:1234");
 var customers = api.GetCustomers("preferred", new []{ 1, 2, 3 });
+// -> HTTP GET http://localhost:1234/api/customer/preferred?id=1&id=2&id=3
 ```
-The request that is made will look like this:  
-`GET http://localhost:1234/api/customer/preferred?id=1&id=2&id=3`
 What has happened under the hood is that base-address stated when creating the api, togeather with route from the `[BaseLocation]` -attribute and the `[Get]`-attribute route are all concatenated into a route like  `http://localhost:1234/api/customer/{type}`. The next step is that the invocation parameters are created like 
 ```
 { Name = "type", Value = null }, 
