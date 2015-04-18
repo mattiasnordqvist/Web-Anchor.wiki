@@ -20,8 +20,22 @@ You'll also need an interface describing the api you're going to call.
 public interface ITypicodeApi 
 {
     [Get("posts")]
-    Task<Post> GetPosts();
+    Task<List<Post>> GetPosts();
 }
 ```
 
 Internet is asynchronous. That is why we return a `Task` of `List<Post>`.
+
+Now. This interface is used by WebAnchor to generate a HTTP Request. How? 
+
+Like this.
+
+```csharp
+
+// Create the api. Supply host protocol and domain to tell WebAnchor where this api is located.
+var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
+
+// And call it
+var posts = api.GetPosts().Result;
+
+```
