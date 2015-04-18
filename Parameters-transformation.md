@@ -2,7 +2,7 @@ Parameters transformations are used to transform the parameter list as a whole. 
 
 ## Creating your own Custom Parameter List Transformer
 Here is an example of a list transformer that adds an extra parameter to the list and how to plug it in:
-```
+```csharp
 public class AddExtraParameterTransformer : IParameterListTransformer
 {
     private readonly string _name;
