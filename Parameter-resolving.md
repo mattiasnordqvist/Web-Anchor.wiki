@@ -25,6 +25,7 @@ public class NamePrefixParameterResolver : IParameterResolver
 
 var api = Api.For<IDriverApi>("http://localhost:1234", configure: anchor =>
 {
-    ((HttpRequestFactory)anchor.HttpRequestBuilder).DefaultParameterResolvers.Add(new NamePrefixParameterResolver ("_"));
+    ((HttpRequestFactory)anchor.HttpRequestBuilder).DefaultParameterResolvers
+        .Add(new NamePrefixParameterResolver("_"));
 });
 ```
