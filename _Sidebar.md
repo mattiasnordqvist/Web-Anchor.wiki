@@ -2,6 +2,7 @@
 1. [[Getting started]]  
 1.1 [[Basics]]  
 1.2 [[Ramping up]]
+1.3 [[Customization]]  
 2. Features  
 2.1 [[Base location]]  
 2.2 [[Alias attribute]]  
