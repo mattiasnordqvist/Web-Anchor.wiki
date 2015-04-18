@@ -7,7 +7,7 @@ Let's say you need to call an url which looks like this
 
 It happens that the dash character is not an allowed character in parameter names in C#, so the following code would not compile.
 
-```
+```csharp
 [BaseLocation("api/customer")]
 public interface ICustomerApi
 {
@@ -18,7 +18,7 @@ public interface ICustomerApi
 
 This is where the Alias Attribute comes in handy.
 
-```
+```csharp
 [BaseLocation("api/customer")]
 public interface ICustomerApi
 {
