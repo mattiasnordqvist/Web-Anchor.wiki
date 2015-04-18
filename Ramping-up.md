@@ -11,7 +11,7 @@ Task<Post> CreatePost([Payload] Post post);
 
 Using this method could look something like this
 ```csharp
-var api = Api.For<ITypicodeApi>();
+var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
 
 var newPost = new Post
 {
