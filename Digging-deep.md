@@ -7,7 +7,7 @@ Here is an example to walk through what steps are involved to build a request. C
 public interface ICustomerApi
 {
     [Get("/{type}")]
-    Task<IEnumerable<Customer>> GetCustomers(string type, [Alias("id")]List<int> customerIds);
+    Task<List<Customer>> GetCustomers(string type, [Alias("id")]List<int> customerIds);
 }
 
 var api = Api.For<ICustomerApi>("http://localhost:1234");
@@ -15,19 +15,19 @@ var customers = api.GetCustomers("preferred", new []{ 1, 2, 3 });
 
 // -> HTTP GET http://localhost:1234/api/customer/preferred?id=1&id=2&id=3
 ```
-What has happened under the hood is that base-address stated when creating the api, togeather with route from the `[BaseLocation]` -attribute and the `[Get]`-attribute route are all concatenated into a route like  `http://localhost:1234/api/customer/{type}`. The next step is that the invocation parameters are created like 
+What has happened under the hood is that the base-address stated when creating the api, together with route from the `[BaseLocation]` -attribute and the `[Get]`-attribute route are all concatenated into a route like  `http://localhost:1234/api/customer/{type}`. The next step is that the invocation parameters are created like 
 ```
 { Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }
 ``` 
-The next step is run all the _Parameters Transformers_. The default one is the `ParameterOfListTransformer` which will split the list parameters: 
+After this, the invocation parameters are passed through a list of _Parameters Transformers_. By default, there is only one transformer; the `ParameterOfListTransformer` which will split the list parameters: 
 ```
 { Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }, 
 { Name = "customerIds", Value = null }, 
 { Name = "customerIds", Value = null }
 ```
-The next step is run all the _Parameter Resolvers_. The default ones are the `DefaultParameterResolver` and the `FormattableParameterResolver` which will set the parameter values: 
+The next step is to run all the _Parameter Resolvers_. The default ones are the `DefaultParameterResolver` and the `FormattableParameterResolver` which will set the parameter values: 
 ```
 { Name = "type", Value = "preferred" }, 
 { Name = "customerIds", Value = 1 }, 
