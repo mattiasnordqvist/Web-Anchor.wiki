@@ -24,7 +24,6 @@ api.CreatePost(newPost);
 
 // -> HTTP POST http://jsonplaceholder.typicode.com/posts
 // {
-//     id: 6764741,
 //     userId: 1,
 //     title: 'Red Cup',
 //     body: 'Red Cup Starts you up!' 
