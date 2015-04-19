@@ -47,7 +47,7 @@ Task<HttpResponseMessage> CreatePost([Payload] Post post);
 
 This is a powerful feature that gives you full control on how to react on the response.
 
-Some people want the best of two worlds. Watch [this](https://github.com/mattiasnordqvist/Web-Anchor/issues/9) to see how you could extend web anchors default behaviour to parse a HttpResponseMessage and the object returned by the api.
+Some people want the best of two worlds. Watch [this](https://github.com/mattiasnordqvist/Web-Anchor/issues/9) to see how you could extend web anchors default behaviour to make use of Web Anchors default body deserialization along with retrieving extra information from the HttpResponseMessage.
 
 # Exceptions
 
