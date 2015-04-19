@@ -5,7 +5,7 @@
 2. Features  
 2.1 [[Base location]]  
 2.2 [[Alias attribute]]  
-2.3 [[List parameters]]
+2.3 [[List parameters]]  
 2.4 [[Extensibility]]    
 3. [[Digging deep]]  
 3.1 [[Parameters transformation]]  
