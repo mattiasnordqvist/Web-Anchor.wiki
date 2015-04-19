@@ -5,15 +5,26 @@ List parameters are by default translated to multiple query string parameters wi
 public interface MyApi
 {
     [Get("/customer")]
-    Task<List<Customer>> GetCustomers(IEnumerable<string> discountGroup);
+    Task<List<Customer>> GetCustomers(IEnumerable<string> country);
 }
 
 ...
 
 var api = Api.For<MyApi>("http://somewhereoninternet.com")
-var discountGroups = new[] { "bronze", "gold" };
-api.GetCustomers(discountGroups);
+var countries = new[] { "SE", "EN" };
+api.GetCustomers(countries);
 
-// -> HTTP GET http://somewhereoninternet.com/api/customer?discountGroup=bronze&discountGroup=gold
+// -> HTTP GET http://somewhereoninternet.com/api/customer?country=SE&country=EN
 
 ```
+
+Some web apis needs list element names postfixed with `[]`. Easy.
+
+```csharp
+[Get("/customer")]
+Task<List<Customer>> GetCustomers([Alias("country[]")]IEnumerable<string> country);
+
+// -> HTTP GET http://somewhereoninternet.com/api/customer?country[]=SE&country[]=EN
+```
+
+You want a postfix on all web api calls using lists? You have a few options. Look into [[Parameters transformation]] or maybe create your own PostFixParameterResolverAttribute and apply it at Api-level.
