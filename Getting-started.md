@@ -19,3 +19,5 @@ await customerApi.GetCustomer(9);
 
 // => HTTP GET http://localhost:1111/api/customer/9
 ```
+
+Nice, isn´t it? Read up on the the [[Basics]] of Web Anchor and you´ll see how it becomes even nicer. :+1: 
