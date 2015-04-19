@@ -18,9 +18,5 @@ var httpClient = new HttpClient { BaseAddress = new Uri("yourdomain") };
 var api = Api.For<ITypicodeApi>(httpClient)
 ```
 
-# IHttpRequestFactory
-
-# IHttpResponseParser
-
 # More ways to extend
 There are plenty of other ways to extend Web Anchor. Head over to the Digging deep section if you're interested.
