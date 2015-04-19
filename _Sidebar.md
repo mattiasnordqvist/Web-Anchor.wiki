@@ -1,7 +1,7 @@
 ## Documentation
 1. [[Getting started]]  
 1.1 [[Basics]]  
-1.2 [[Ramping up]]  
+1.2 [[Basics pt. 2]]  
 1.3 [[Extensibility]]  
 2. Features  
 2.1 [[Base location]]  
