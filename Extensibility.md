@@ -19,4 +19,4 @@ var api = Api.For<ITypicodeApi>(httpClient)
 ```
 
 # More ways to extend
-There are plenty of other ways to extend Web Anchor. Head over to the Digging deep section if you're interested.
+There are plenty of other ways to extend Web Anchor. Head over to the [[Digging deep]] section if you're interested.
