@@ -5,9 +5,9 @@
 2. Features  
 2.1 [[Base location]]  
 2.2 [[Alias attribute]]  
-2.2 [[NoCache]]  
-2.3 [[List parameters]]  
-2.4 [[Extensibility]]    
+2.3 [[NoCache]]  
+2.4 [[List parameters]]  
+2.5 [[Extensibility]]    
 3. [[Digging deep]]  
 3.1 [[Parameters transformation]]  
 3.2 [[Parameter resolving]]  
