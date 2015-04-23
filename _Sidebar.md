@@ -10,8 +10,8 @@
 2.5 [[Extensibility]]    
 3. [[Digging deep]]  
 3.1 [[Parameters transformation]]  
-3.2 [[Parameters transformation attributes]]  
-3.3 [[Parameter resolving]]  
-3.4 [[Parameter resolving attributes]]  
-3.5 [[Content serialization]]  
+3.1.1 [[Parameters transformation attributes]]  
+3.2 [[Parameter resolving]]  
+3.2.1 [[Parameter resolving attributes]]  
+3.3 [[Content serialization]]  
 
