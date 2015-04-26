@@ -6,7 +6,7 @@ So. Continuing on the Api provided over at http://jsonplaceholder.typicode.com/,
 
 ```csharp
 [Post("/posts")]
-Task<Post> CreatePost([Payload] Post post);
+Task<Post> CreatePost([Content] Post post);
 ```
 
 Using this method could look something like this
@@ -31,7 +31,7 @@ api.CreatePost(newPost);
  
 ```
 
-As you can see, the parameter marked with the `[Payload]`-attribute is serialized to a json-object and sent as body with the HTTP Request.
+As you can see, the parameter marked with the `[Content]`-attribute is serialized to a json-object and sent as body with the HTTP Request.
 
 
 # Put & Delete
@@ -42,7 +42,7 @@ Sometimes you don't want to parse the Http Response content and create an object
 
 ```csharp
 [Post("/posts")]
-Task<HttpResponseMessage> CreatePost([Payload] Post post);
+Task<HttpResponseMessage> CreatePost([Content] Post post);
 ```
 
 This is a powerful feature that gives you full control on how to react on the response.
