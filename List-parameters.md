@@ -27,7 +27,7 @@ Task<List<Customer>> GetCustomers([Alias("country[]")]IEnumerable<string> countr
 // -> HTTP GET http://somewhereoninternet.com/api/customer?country[]=SE&country[]=EN
 ```
 
-You want a postfix on all web api calls using lists? You have a few options. Look into [[Parameters transformation]] or maybe create your own PostFixParameterResolverAttribute and apply it at Api-level.
+You want a postfix on all web api calls using lists? You have a few options. Look into [[Parameters transformation]] and maybe create your own PostFixParameterTransformerAttribute and apply it at Api-level.
 
 Maybe you want your list to translate to just a single query string parameter, with comma-seperated values.
 ```csharp
