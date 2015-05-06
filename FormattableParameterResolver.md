@@ -1,0 +1,1 @@
+This resolver will resolve IFormattable parameters with `CultureInfo.InvariantCulture`. 
