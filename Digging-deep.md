@@ -1,4 +1,4 @@
-WebAnchor has a few extension points where you can replace or change the default behavior. The [Parameters transformers](Parameters-transformation) and [Parameter Resolvers](Parameter-resolving) are involved in serializing parameters into route and query string for the request while [Content Serialization](Content-serialization) is involved in serializing the body of the request.
+WebAnchor has a few extension points where you can replace or change the default behavior. The [Parameters transformers](Parameters-transformation) is involved in working out parts of the route, query string and body  for the request while [Content Serialization](Content-serialization) is involved in serializing the body of the request.
 
 ## Building the request Uri
 Here is an example to walk through what steps are involved to build a request. Consider the following api and subsequent request to fetch customers:
@@ -20,21 +20,22 @@ What has happened under the hood is that the base-address stated when creating t
 { Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }
 ``` 
-After this, the invocation parameters are passed through a list of _Parameters Transformers_. By default, there is only one transformer; the `ParameterOfListTransformer` which will split the list parameters: 
+After this, the invocation parameters are passed through a list of _Parameters Transformers_. By default, there are five transformers; `ParameterOfListTransformer`, `DefaultParameterResolver`, `FormattableParameterResolver`, `ParameterListTransformerAttributeTransformer` and `ParameterTransformerAttributeTransformer`, and they are executed in order.
+Let's start with the `ParameterOfListTransformer` which will split the list parameters: 
 ```
 { Name = "type", Value = null }, 
 { Name = "customerIds", Value = null }, 
 { Name = "customerIds", Value = null }, 
 { Name = "customerIds", Value = null }
 ```
-The next step is to run all the _Parameter Resolvers_. The default ones are the `DefaultParameterResolver` and the `FormattableParameterResolver` which will set the parameter values: 
+Next up is the `DefaultParameterResolver` and the `FormattableParameterResolver` which will set the parameter values: 
 ```
 { Name = "type", Value = "preferred" }, 
 { Name = "customerIds", Value = 1 }, 
 { Name = "customerIds", Value = 2 }, 
 { Name = "customerIds", Value = 3 }
 ```
-The next step is run all the custom set _Parameter Resolver Attributes_ for each parameter starting at Api-level, then Method-level and last but not least Parameter level. In this example there is one custom attribute used for the _customerIds_ (`[Alias]`) which will resolve the parameters like this:
+Last are the `ParameterListTransformerAttributeTransformer` and `ParameterTransformerAttributeTransformer` which are both working with attributes attached to the api, method or parameter. We call these _Parameter List Transformer Attributes_ and _Parameter Transformer Attributes_. In this example there is one custom attribute used for the _customerIds_ (`[Alias]`) which will be invoked by the `ParameterTransformerAttributeTransformer` and resolve the parameters like this:
 ```
 { Name = "type", Value = "preferred" }, 
 { Name = "id", Value = 1 }, 
