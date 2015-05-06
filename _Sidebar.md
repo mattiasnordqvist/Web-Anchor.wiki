@@ -17,6 +17,7 @@
 3.1.3 [[FormattableParameterResolver]]  
 3.1.4 [[ParameterListTransformerAttributeTransformer]]  
 3.1.5 [[ParameterTransformerAttributeTransformer]]  
+3.1.6 [[Creating your own Custom Parameter Transformer]]
 3.2 [[Parameter resolving]]  
 3.2.1 [[Parameter resolving attributes]]  
 3.3 [[Content serialization]]  
