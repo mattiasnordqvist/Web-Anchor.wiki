@@ -48,7 +48,7 @@ Well, you could use the possibility to substitute parts of your url, with the va
 Add another method signature to your `ITypicodeApi` interface.
 
 ```csharp
-[Get("post/{id}")]
+[Get("posts/{id}")]
 Task<Post> GetPost(int id);
 
 ```
