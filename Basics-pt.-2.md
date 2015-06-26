@@ -18,7 +18,7 @@ var newPost = new Post
     UserId = 1,
     Title = "Red Cup",
     Body = "Red Cup Starts you up!"
-}
+};
 
 api.CreatePost(newPost);
 
