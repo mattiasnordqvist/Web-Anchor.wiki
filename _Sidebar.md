@@ -20,5 +20,5 @@
 3.2.5 [[ParameterTransformerAttributeTransformer]]  
 3.2.6 [[Creating your own Custom Parameter Transformer]]  
 3.3 [[Content serialization]]  
-4. [[Contribute]]
-4.1 [[New Release]]
+4. [[Contribute]]  
+4.1 [[New Release]]  
