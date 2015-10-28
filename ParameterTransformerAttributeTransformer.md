@@ -2,7 +2,7 @@ This transformer finds and applies all `ParameterTransformerAttribute`s on param
 
 This works as an extension point where you yourself can implement handy attributes to transform a single parameter when you do not need to modify the entire list.
 
-'''csharp
+```csharp
 public enum Type
 {
     Type0 = 0,
@@ -22,4 +22,4 @@ public class AsIntAttribute : ParameterTransformerAttribute
         parameter.Value = (int)parameter.ParameterValue;
     }
 }
-'''
+```
