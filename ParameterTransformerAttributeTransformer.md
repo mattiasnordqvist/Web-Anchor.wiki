@@ -22,4 +22,7 @@ public class AsIntAttribute : ParameterTransformerAttribute
         parameter.Value = (int)parameter.ParameterValue;
     }
 }
+
+Api.For<IMyApi>("http://localhost:8080/").Get(Type.Type1);
+// -> GET (http://localhost:8080/?type=1)
 ```
