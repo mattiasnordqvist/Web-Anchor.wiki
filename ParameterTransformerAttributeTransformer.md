@@ -2,4 +2,24 @@ This transformer finds and applies all `ParameterTransformerAttribute`s on param
 
 This works as an extension point where you yourself can implement handy attributes to transform a single parameter when you do not need to modify the entire list.
 
-TODO: Examples of attribute used both on parameter level and method level.
+'''csharp
+public enum Type
+{
+    Type0 = 0,
+    Type1 = 1
+}
+
+public interface IMyApi
+{
+    [Get("")]
+    Task<HttpResponseMessage> Get([AsInt]Type type);
+}
+
+public class AsIntAttribute : ParameterTransformerAttribute
+{
+    public override void Apply(Parameter parameter)
+    {
+        parameter.Value = (int)parameter.ParameterValue;
+    }
+}
+'''
