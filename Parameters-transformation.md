@@ -51,6 +51,7 @@ public class AddExtraParameterTransformer : IParameterListTransformer
     }
 }
 
+// THIS CODE IS NOT UP TO DATE
 var api = Api.For<IDriverApi>("http://localhost:1234", configure: anchor =>
 {
     ((HttpRequestFactory)anchor.HttpRequestBuilder).DefaultParameterListTransformers.Add(new AddExtraParameterTransformer("extra", 3));
