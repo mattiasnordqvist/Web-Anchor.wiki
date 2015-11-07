@@ -29,6 +29,17 @@ _Can't really remember why this is read-only. :/_
 ### ParentParameter
 _Needs explanation_
 
+## ParameterTransformContext
+When transforming parameters, you also have access to something called the ParameterTransformContext. It contains the following information
+
+
+### ApiInvocation
+Contains the System.Reflection.MethodInfo of the invoked method on your Api interface. Use this to extract attributes used on the method, the return value or the containing class.
+Also contains a method GetArgumentValue(int index) you can use to retrieve the values of the arguments initially passed to the invoked method.
+
+### MethodInfo
+A shortcut to the ApiInvocation.Method.
+
 ## Creating your own Custom Parameter List Transformer
 Here is an example of a list transformer that adds an extra parameter to the list and how to plug it in:
 ```csharp
