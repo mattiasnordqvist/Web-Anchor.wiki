@@ -37,8 +37,25 @@ public class AddExtraParameterSettings : ApiSettings
 }
 ```
 
+Provided that you do have an Api looking like this
 
+```csharp
+[BaseLocation("api/customer")]
+public interface ICustomerApi
+{
+    [Get("")]
+    Task<HttpResponseMessage> GetCustomers(string filter = null);
+}
+```
 
+you can test it like this
+```csharp
+TestTheRequest<ICustomerApi>(api => api.GetCustomers("test"), m =>
+{
+    Assert.AreEqual(HttpMethod.Get, m.Method);
+    Assert.AreEqual("api/customer?filter=test&extra=3", m.RequestUri.ToString());
+}, settings: new AddExtraParameterSettings());
+```
 # Testing the Response
 
 Working on this...
