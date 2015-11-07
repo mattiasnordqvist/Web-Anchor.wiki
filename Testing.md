@@ -26,6 +26,17 @@ public class AddExtraParameterTransformer : ParameterListTransformerBase
 }
 ```
 
+And my settings look like this
+```csharp
+public class AddExtraParameterSettings : ApiSettings
+{
+    public AddExtraParameterSettings()
+    {
+        base.ParameterListTransformers.Add(new AddExtraParameterTransformer());
+    }
+}
+```
+
 
 
 # Testing the Response
