@@ -10,7 +10,7 @@ public interface IApi
 ```
 
 ## HttpClient
-This method is not even provided by Web Anchor, but by the HttpClient itself. This method will append the Header to all the requests made by the HttpClient, also requests not made through Web Anchor.
+This method is not provided by Web Anchor, but by the HttpClient itself. This method will append the Header to all the requests made by the HttpClient, also requests not made through Web Anchor.
 
 ```csharp
 var httpClient = new HttpClient { BaseAddress = new Uri("http://internet.com/") };
