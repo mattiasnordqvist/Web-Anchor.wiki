@@ -66,13 +66,13 @@ Task<HttpResponseMessage> Get([Authorization] string auth);
 ```
 
 There is also a ParameterListTransformer. Just subclass ApiSettings and drop this in the constructor.
-´´´csharp
+```csharp
 ParameterListTransformers.Add(new AddHeaderTransformer("Authorization", "Basic 79iou342qkras9"));
 ```
 
 or this
 
-´´´csharp
+```csharp
 ParameterListTransformers.Add(new AddAuthorizationTransformer("Basic 79iou342qkras9"));
 ```
 
