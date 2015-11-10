@@ -60,8 +60,24 @@ Task<HttpResponseMessage> Get([Header("Authorization")] string auth);
 
 Or use the specialized header
 
-
 ```csharp
 [Get("resource")]
 Task<HttpResponseMessage> Get([Authorization] string auth);
+```
+
+There is also a ParameterListTransformer. Just subclass ApiSettings and drop this in the constructor.
+´´´csharp
+ParameterListTransformers.Add(new AddHeaderTransformer("Authorization", "Basic 79iou342qkras9"));
+```
+
+or this
+
+´´´csharp
+ParameterListTransformers.Add(new AddAuthorizationTransformer("Basic 79iou342qkras9"));
+```
+
+and pass the settings to the Api.For-method
+
+```csharp
+var api = Api.For<IApi>("http://internet/", new MySettings());
 ```
