@@ -9,7 +9,7 @@
 2.1 [[Base location]]  
 2.2 [[Alias attribute]]  
 2.4 [[List parameters]]  
-2.5 [[Authentication]]
+2.5 [[Authentication]]  
 2.6 [[Extensibility]]    
 3. [[Digging deep]]  
 3.1 [[Parameters transformation]]  
