@@ -2,6 +2,7 @@
 1. [[Getting started]]  
 1.1 [[Basics]]  
 1.2 [[Basics pt. 2]]  
+1.3 [[ApiSettings]]  
 2. Features  
 2.1 [[Url segment substitution]]  
 2.2 [[Query string parameters]]  
