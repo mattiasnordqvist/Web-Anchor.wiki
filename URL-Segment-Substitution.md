@@ -10,3 +10,5 @@ public interface IMyApi
     Task<HttpResponseMessage> GetMessage(int id);
 }
 ```
+
+Whatever you pass in as id, `{id}` will be replaced with when creating the url. 
