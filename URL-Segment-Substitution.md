@@ -31,16 +31,15 @@ public class UseTypeInUrlAttribute : ParameterListTransformerAttribute
 {
     public override IEnumerable<Parameter> TransformParameters(IEnumerable<Parameter> parameters, ParameterTransformContext parameterTransformContext)
     {
-        var list = parameters.ToList();
-        if (parameterTransformContext.MethodInfo.DeclaringType.GetGenericArguments().Any())
+        var listOfParameters = parameters.ToList();
+     
+        var value = parameterTransformContext.MethodInfo.DeclaringType.GetGenericArguments().First().Name.ToLower();
+        listOfParameters.Add(new Parameter(null, value, ParameterType.Route)
         {
-            var value = parameterTransformContext.MethodInfo.DeclaringType.GetGenericArguments().First().Name.ToLower();
-            list.Add(new Parameter(null, value, ParameterType.Route)
-            {
-                Name = "type"
-            });
-        }
-        return list;
+            Name = "type"
+        });
+     
+        return listOfParameters;
     }
 }
 ```
