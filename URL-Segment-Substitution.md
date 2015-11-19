@@ -60,7 +60,7 @@ The name of the type of T will be lowercased and put in the url.
 
 ```csharp
 
-    var customer = Api.For<IAnyReourceApi<Customer>().Get(1); // -> /api/customer/1
+var customer = Api.For<IAnyReourceApi<Customer>().Get(1); // -> /api/customer/1
 
 ```
 
