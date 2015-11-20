@@ -64,4 +64,4 @@ var customer = Api.For<IAnyReourceApi<Customer>().Get(1); // -> /api/customer/1
 
 ```
 
-One last thing. We URL encode anything that will eventually end up in the url. So if you pass in `Hello there` as a parameter for url segment substitution, `Hello%20there` is what will be put in the URL. This is fine most times, and we actually make one exception to this. In the example above, if you pass `messages/sent` as `resource` we will not replace the `/` with `%2F`. If you wish to change this default behaviour, there is an option available in the ApiSettings.
+One last thing. We URL encode anything that will eventually end up in the url. So if you pass in `Hello there` as a parameter for url segment substitution, `Hello%20there` is what will be put in the URL. This is fine most times, but we make one exception to this rule. In the example above, if you pass `messages/sent` as `resource`, we will not replace the `/` with `%2F`. If you wish to change this default behaviour, there is an option available in the ApiSettings.
