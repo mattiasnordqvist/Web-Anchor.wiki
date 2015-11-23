@@ -13,7 +13,7 @@ public interface IMyApi
 
 Whatever you pass in as id, `{id}` will be replaced with when creating the url. 
 
-Web Anchor will look for `{xyz}` to substitute in both the `BaseLocation`-attribute, and the HTTP-method attribute you're using. So you could do this:
+Web Anchor will look for anything enclosed in `{}` for substitution in both the `BaseLocation`-attribute, and the HTTP-method attribute you're using. So you could do this:
 
 ```csharp
 [BaseLocation("api/{resource}")]
