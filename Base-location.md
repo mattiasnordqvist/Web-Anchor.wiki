@@ -1,13 +1,13 @@
 The `[BaseLocation]`-attribute can be used to insert an url segment common for all methods in the interface.
 
 ```csharp
-[BaseLocation("/api")]
+[BaseLocation("/api/customers")]
 public interface ISomeApi
 {
-    [Get("/customer")]
+    [Get("")]
     Task<List<Customer>> GetCustomers();
 
-    [Get("/customer/{id}")]
+    [Get("/customers/{id}")]
     Task<Customer> GetCustomer(int id);
 }
 
@@ -15,11 +15,11 @@ var api = Api.For<ISomeApi>("http://localhost:8080");
 
 var customers = await api.GetCustomers();
 
-// -> http://localhost:8080/api/customer
+// -> http://localhost:8080/api/customers
 
 var customer = await api.GetCustomer(1);
 
-// -> http://localhost:8080/api/customer/1
+// -> http://localhost:8080/api/customers/1
 ```
 
 
