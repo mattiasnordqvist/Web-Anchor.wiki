@@ -4,10 +4,10 @@
 1.2 [[Basics pt. 2]]  
 1.3 [[ApiSettings]]  
 2. Features  
-2.1 [[Url segment substitution]]  
-2.2 [[Query string parameters]]  
+2.1 [[Base location]]   
+2.2 [[Url segment substitution]]  
 2.3 [[Body content]]  
-2.4 [[Base location]]  
+2.4 [[Query string parameters]]  
 2.5 [[Alias attribute]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
