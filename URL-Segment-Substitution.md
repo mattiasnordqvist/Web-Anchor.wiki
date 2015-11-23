@@ -47,11 +47,11 @@ public class UseTypeInUrlAttribute : ParameterListTransformerAttribute
 Then you could define your api like this
 
 ```csharp
-[BaseLocation("/api")]
+[BaseLocation("/api/{type}")]
 [UseTypeInUrl]
 public interface IAnyResourceApi<T>
 {
-    [Get("/{type}/{id}")]
+    [Get("/{id}")]
     Task<T> Get(int id);
 }
 ```
