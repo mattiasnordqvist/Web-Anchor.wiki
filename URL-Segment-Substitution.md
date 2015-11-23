@@ -24,7 +24,7 @@ public interface IMyApi
 }
 ```
 
-Even though I see no reason to do the above, this leads us to another interesting idea. What if you could type parameterize your api, and let the type somehow play a part in the url substitution dance. Now this may be too much for you right now, but you can read up on the details on ParameterListTransformerers later.
+Even though I see no reason to do the above, this leads us to another interesting idea. What if you could type parameterize your api, and let the type somehow play a part in the url substitution dance. Now this may be too much for you right now, but you can read up on the details on ParameterListTransformers later.
 
 ```csharp
 public class UseTypeInUrlAttribute : ParameterListTransformerAttribute
