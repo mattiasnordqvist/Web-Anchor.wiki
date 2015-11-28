@@ -55,4 +55,28 @@ TestTheRequest<ICustomerApi>(api => api.GetCustomers("test"), m =>
 ```
 # Testing the Response
 
-Working on this...
+When you subclass WebAnchorTest, you also get a `GetResponse`-method which can be used to simulate what happens after a `HttpResponseMessage` arrives to Web Anchor.
+
+```csharp
+[BaseLocation("api/customer")]
+public interface ICustomerApi
+{
+    [Get("{id}")]
+    Task<Customer> GetCustomer(int id);
+}
+```
+
+Wanna see that your customer is deserialized correctly?
+
+```csharp
+var response = new HttpResponseMessage(HttpStatusCode.OK)
+{
+    Content = new StringContent(@"{id: 9, name: ""Captain Falcon""}", Encoding.UTF8, "application/json")
+};
+
+var result = await GetResponse<ITestApi, Task<Customer>>(api => api.GetCustomer(9), response);
+Assert.AreEqual("Captain Falcon", result.Name);
+Assert.AreEqual(9, result.Id);
+```
+
+GetResponse will feed the given response object to the parts of the Web Anchor machinery that takes on all response messages. This means that method referenced in the api-lambda is actually never invoked, so parameters you pass in there (9 in this case) are irrelevant. 
