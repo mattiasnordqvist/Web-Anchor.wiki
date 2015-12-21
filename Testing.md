@@ -7,7 +7,7 @@ _Notice however, that by using these tools, it is not possible to test the effec
 To begin testing your api, head over to the source and check out these files https://github.com/mattiasnordqvist/Web-Anchor/tree/master/WebAnchor.Tests/TestUtils. You should copy these files to your test project and use them as helping hands when writing your tests. After copying them you can of course change them as much as you like, to support your testing needs. The main entry point is the WebAnchorTest. This is how I use it.
 
 ## WebAnchorTest
-This class is a class that I let my own test-classes derive from. Then, I basically call the TestTheRequest-method with my Api-interface and derived ApiSettings. Watch this:
+This class (WebAnchorTest) is a class that I let my own test-classes derive from. Then, I basically call the TestTheRequest-method with my Api-interface and derived ApiSettings. Watch this:
 
 Say I have a created a transformer that always appends a constant query string parameter
 
