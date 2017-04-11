@@ -20,6 +20,7 @@ public class LoggingHandler : DelegatingHandler
 ```
 Then create your api like this
 ```csharp
+var handler = new HttpClientHandler();
 var httpClient = new HttpClient(new LoggingHandler(handler));
 httpClient.BaseAddress = new Uri(...);
 return WebAnchor.Api.For<IYourApi>(httpClient);
