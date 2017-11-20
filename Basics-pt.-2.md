@@ -5,7 +5,7 @@ So you're up and running now know the very basics on how to define an interface 
 So. Continuing on the Api provided over at http://jsonplaceholder.typicode.com/, extend on the interface you already created and define a signature like this
 
 ```csharp
-[Post("posts")]
+[Post("")]
 Task<Post> CreatePost([Content] Post post);
 ```
 
