@@ -36,7 +36,7 @@ Like this.
 var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
 
 // And call it
-var posts = api.GetPosts().Result;
+var posts = await api.GetPosts();
 
 // -> HTTP GET http://jsonplaceholder.typicode.com/posts
 ```
