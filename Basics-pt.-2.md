@@ -51,6 +51,6 @@ Some people want the best of two worlds. Watch [this](https://github.com/mattias
 
 # Exceptions
 
-If you are using the `Task<HttpResponseMessage>` variation, a 404 or any other non successful calls would still just return a HttpResponseMessage. If you'd like to throw exceptions in these cases, you'd have to do it yourself.
+If you are using the `Task<HttpResponseMessage>` variation, a 404 or any other non-successful calls would still just return a HttpResponseMessage. 
 
-However, if you have defined api return types like `Task<YourExpectedReturnType>`, any non successful calls will throw an `ApiException ` which contains a reference to the HttpResponseMessage.
+However, if you have defined api return types like `Task<Post>` above, any non-successful calls will throw an `ApiException` which contains a reference to the HttpResponseMessage for you to inspect.
