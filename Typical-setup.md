@@ -3,7 +3,7 @@ Since you typically want to be able to use Web Anchor while developing, testing 
 # Developing
 While developing, you don't want to make any api calls at all. This is where you need to be able to create a fake api. You can do this by just implementing your interface. Look at this.
 
-```
+```csharp
 [BaseLocation("posts")]
 public interface ITypicodeApi
 {
@@ -21,4 +21,21 @@ public class FakeApi : ITypicodeApi
         };
     }
 }
+```
+
+And in your IoC-setup, in this case structure map, you need to have a switch to decide when to use the FakeApi. 
+IsDevelop could be provided through the app.config, web.config or maybe a parameter to the executable, you decide. I usually have some value in the app.config or web.config, and use transformations on this config to change it when deploying to test or live environment.
+
+```csharp
+For<ITypicodeApi>().Use(x => 
+{
+    if(isDevelop)
+    {
+        return new FakeApi();
+    }
+    else 
+    {
+        return Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
+    }
+});
 ```
