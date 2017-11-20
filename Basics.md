@@ -78,7 +78,7 @@ Any method parameter that cannot be found as a part of the url enclosed with `{}
 
 Now, you see how `posts` begin both of our 2 methods so far. This can be moved "up" to Api-level, like this.
 
-```
+```csharp
 [BaseLocation("posts")]
 public interface ITypicodeApi
 {
