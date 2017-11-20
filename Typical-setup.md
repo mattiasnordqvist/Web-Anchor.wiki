@@ -72,3 +72,28 @@ For<ITypicodeApi>().Use(x =>
     }
 });
 ```
+
+# Injectable HttpClient and IDisposable
+
+When creating an api like `Api.For<ITypicode>()`, a `HttpClient` is created backstage for you. This `HttpClient` will never be disposed, which could be OK. However, if you want to make sure it is disposed when you're done with your api, you can let your api implement the `IDisposable`-interface and then use it with the `using`-statement.
+
+```csharp
+[BaseLocation("posts")]
+public interface ITypicodeApi : IDisposable
+{
+    [Get("")]
+    Task<List<Post>> GetPosts();
+}
+
+using(var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com"))
+{
+    var result = await api.GetPosts();
+}
+```
+
+Now the backstage HttpClient will disposed when your api is disposed.
+
+Sometimes, you want to use your own HttpClient, because you want to access some of its extension points or be in full control of how it is created and disposed. You can do that! Just pass it in, but be aware that you must dispose it yourself.
+```csharp
+Api.For<ITypicodeApi>(someHttpClient)
+```
