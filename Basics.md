@@ -76,4 +76,19 @@ var posts = await api.GetPosts(2);
 
 Any method parameter that cannot be found as a part of the url enclosed with `{}`, is translated to a query string parameter.
 
+Now, you see how `posts` begin both of our 2 methods so far. This can be moved "up" to Api-level, like this.
+
+```
+[BaseLocation("posts")]
+public interface ITypicodeApi
+{
+    [Get("")]
+    Task<List<Post>> GetPosts();
+
+    [Get("{id}")]
+    Task<Post> GetPost(int id);
+}
+```
+
+
 So this would cover the very basics that you need to get started. However, you'll soon realize that there are lots of situations where you will need more granular control. Lucky for you, WebAnchor is designed to be very extensible, and you can easily get to the very core of the http-related stuff for inspection or modification. We'll talk about some built-in stuff in the next section. 
