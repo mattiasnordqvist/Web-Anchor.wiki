@@ -38,7 +38,7 @@ As you can see, the parameter marked with the `[Content]`-attribute is serialize
 HTTP Put and HTTP Delete are also supported through their corresponding `[Put]`- and `[Delete]`-attributes.
 
 # HttpResponseMessage
-Sometimes you don't want to parse the Http Response content and create an object out of it in such an automatic way as Web Anchor does for you. Sometimes you just want your normal HTTP code 200 or 404. This is easily achieved by replacing your `Task<Post>` with `Task<HttpResponseMessage>`
+Sometimes you don't want the HttpResponse-content to be parsed and deserialized to an object in such an automatic way as Web Anchor does for you. Sometimes you just want your normal HTTP code 200 or 404. This is easily achieved by replacing your `Task<Post>` with `Task<HttpResponseMessage>`. No parsing will be done, and the HttpResponseMessage is returned to you untouched.
 
 ```csharp
 [Post("posts")]
