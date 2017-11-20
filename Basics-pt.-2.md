@@ -41,7 +41,7 @@ HTTP Put and HTTP Delete are also supported through their corresponding `[Put]`-
 Sometimes you don't want to parse the Http Response content and create an object out of it in such an automatic way as Web Anchor does for you. Sometimes you just want your normal HTTP code 200 or 404. This is easily achieved by replacing your `Task<Post>` with `Task<HttpResponseMessage>`
 
 ```csharp
-[Post("/posts")]
+[Post("posts")]
 Task<HttpResponseMessage> CreatePost([Content] Post post);
 ```
 
