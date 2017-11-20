@@ -23,5 +23,5 @@ Then create your api like this
 var handler = new HttpClientHandler();
 var httpClient = new HttpClient(new LoggingHandler(handler));
 httpClient.BaseAddress = new Uri(...);
-return WebAnchor.Api.For<IYourApi>(httpClient);
+return Api.For<IYourApi>(httpClient);
 ```
