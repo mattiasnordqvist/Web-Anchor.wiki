@@ -7,7 +7,7 @@ public interface ISomeApi
     [Get("")]
     Task<List<Customer>> GetCustomers();
 
-    [Get("/customers/{id}")]
+    [Get("{id}")]
     Task<Customer> GetCustomer(int id);
 }
 
