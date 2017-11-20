@@ -1,8 +1,11 @@
 ## Documentation
 1. [[Getting started]]  
-1.1 [[Basics]]  
-1.2 [[Basics pt. 2]]  
-1.3 [[Typical setup]]  
+2. [[Basics]]  
+3. [[Basics pt. 2]]  
+4. [[Typical setup]]  
+
+## Under reconstruction
+
 2. Features  
 2.1 [[Base location]]   
 2.2 [[Url segment substitution]]  
