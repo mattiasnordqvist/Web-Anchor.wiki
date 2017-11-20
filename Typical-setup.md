@@ -39,3 +39,21 @@ For<ITypicodeApi>().Use(x =>
     }
 });
 ```
+
+# Testing and Production
+
+Continuing on last example, when you want to deploy your code to some test-server or something, you probably don't want to make calls to the real http-resource. Just replace the host with some variable, that is retrieved from your configuration file as well, and make sure that this variable is updated though configuration transformations.
+
+```csharp
+For<ITypicodeApi>().Use(x => 
+{
+    if(isDevelop)
+    {
+        return new FakeApi();
+    }
+    else 
+    {
+        return Api.For<ITypicodeApi>(typicodehost);
+    }
+});
+```
