@@ -3,6 +3,7 @@
 2. [[Basics]]  
 3. [[Basics pt. 2]]  
 4. [[Typical setup]]  
+5. [[Logging]]
 
 ## Under reconstruction
 
@@ -25,7 +26,7 @@
 3.2.5 [[ParameterTransformerAttributeTransformer]]  
 3.2.6 [[Creating your own Custom Parameter Transformer]]  
 3.3 [[Content serialization]]  
-4. [[Logging]]
+
 5. [[Testing]]  
 6. [[Contribute]]  
 6.1 [[New Release]]  
