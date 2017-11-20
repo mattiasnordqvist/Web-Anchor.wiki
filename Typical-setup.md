@@ -57,3 +57,18 @@ For<ITypicodeApi>().Use(x =>
     }
 });
 ```
+
+# Use FakeItEasy
+```csharp
+For<ITypicodeApi>().Use(x => 
+{
+    if(isDevelop)
+    {
+        return A.Fake<ITypicodeApi>();
+    }
+    else 
+    {
+        return Api.For<ITypicodeApi>(typicodehost);
+    }
+});
+```
