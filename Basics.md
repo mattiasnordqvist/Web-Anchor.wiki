@@ -69,7 +69,7 @@ Task<List<Post>> GetPosts(int? userId = null);
 ```
 
 ```csharp
-var posts = api.GetPosts(2).Result;
+var posts = await api.GetPosts(2);
 
 // -> HTTP GET http://jsonplaceholder.typicode.com/posts?userId=2
 ```
