@@ -56,7 +56,7 @@ Task<Post> GetPost(int id);
 See the part of the `GetAttribute` parameter that says `{id}`? It will be replaced with the value of a method parameter with a matching name. How great? Very great.
 
 ```csharp
-var post = api.GetPost(5).Result;
+var post = await api.GetPost(5);
 
 // -> HTTP GET http://jsonplaceholder.typicode.com/post/5
 ```
