@@ -1,0 +1,51 @@
+# Building an URL
+There are 3 components that together make up the urls you want to call.
+
+First, we have the part you give to the api when you create it.
+
+```csharp
+Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com");
+```
+
+Second, we have the part you can give to your api through the `BaseLocationAttribute`. This is optional.
+
+```csharp
+[BaseLocation("posts")]
+public interface ITypicodeApi 
+``` 
+
+Third, we have the part you give to your methods through different `HttpAttribute`s. These attributes also decide which http method will be used.
+
+```csharp
+[Get("")]
+public Task<List<Post>> GetPosts();
+
+[Get("{id}")]
+public Task<Post> GetPost(int id);
+
+[Delete("{id}")]
+public Task<HttpResponseMessage> DeletePost(int id);
+```
+
+# Substitutions
+The `BaseLocationAttribute` and the `HttpAttribute`s all accept paths that can contain placeholders. These placeholders are recognized by the surrounding `{}`-brackets. By default, these placeholders will be replaced with data from the parameters accepted by the method, if their names are matching.
+
+# Query parameters
+Any parameters accepted by your method that does not match a placeholder in the url, will be appended to your url as a query parameter. 
+
+```csharp
+[Get("")]
+public Task<List<Post>> GetPosts(int? userId);
+
+By the way... there is nothing stopping you from appending status query parameters directly in the `HttpAttribute`
+
+[Get("?userId=2")]
+public Task<List<Post>> GetPosts();
+
+# Body content
+If there is a parameter accepted by your method that is attributed with the `ContentAttribute`, it will, by default, be serialized as JSON and sent as body content. 
+
+```csharp
+[Post("")]
+public Task<HttpResponseMessage> PostPost([Content]Post post);
+```
