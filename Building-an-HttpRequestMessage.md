@@ -30,6 +30,15 @@ public Task<HttpResponseMessage> DeletePost(int id);
 # Substitutions
 The `BaseLocationAttribute` and the `HttpAttribute`s all accept paths that can contain placeholders. These placeholders are recognized by the surrounding `{}`-brackets. By default, these placeholders will be replaced with data from the parameters accepted by the method, if their names are matching.
 
+```csharp
+[BaseLocation("api/{resource}")]
+public interface IMyApi
+{
+    [Get("{id}")]
+    Task<HttpResponseMessage> Get(string resource, int id);
+}
+```
+
 # Query parameters
 Any parameters accepted by your method that does not match a placeholder in the url, will be appended to your url as a query parameter. 
 
