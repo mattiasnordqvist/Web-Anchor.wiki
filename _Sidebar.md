@@ -9,7 +9,6 @@
 ## Under reconstruction (might not be correct)
 
 2. Features  
-2.1 [[Base location]]   
 2.2 [[Url segment substitution]]  
 2.3 [[Body content]]  
 2.4 [[Query string parameters]]  
