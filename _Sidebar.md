@@ -2,8 +2,9 @@
 1. [[Getting started]]  
 2. [[Basics]]  
 3. [[Basics pt. 2]]  
-4. [[Typical setup]]  
-5. [[Logging]]
+4. [[Building an URL]]
+5. [[Typical setup]]  
+6. [[Logging]]
 
 ## Under reconstruction (might not be correct)
 
