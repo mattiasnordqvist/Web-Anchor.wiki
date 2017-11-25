@@ -58,3 +58,11 @@ If there is a parameter accepted by your method that is attributed with the `Con
 [Post("")]
 public Task<HttpResponseMessage> PostPost([Content]Post post);
 ```
+
+# Header
+Parameters attributed with the `HeaderAttribute` will become headers in the http request.
+
+```csharp
+[Get("resource")]
+Task<HttpResponseMessage> Get([Header] string authorization);
+```
