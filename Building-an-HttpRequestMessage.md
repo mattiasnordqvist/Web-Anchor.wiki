@@ -59,7 +59,7 @@ If there is a parameter accepted by your method that is attributed with the `Con
 public Task<HttpResponseMessage> PostPost([Content]Post post);
 ```
 
-# Header
+# Headers
 Parameters attributed with the `HeaderAttribute` will become headers in the http request.
 
 ```csharp
