@@ -10,8 +10,6 @@
 
 2. Features  
 2.2 [[Url segment substitution]]  
-2.3 [[Body content]]  
-2.4 [[Query string parameters]]  
 2.5 [[Alias attribute]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
