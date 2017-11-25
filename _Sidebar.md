@@ -2,7 +2,7 @@
 1. [[Getting started]]  
 2. [[Basics]]  
 3. [[Basics pt. 2]]  
-4. [[Building an URL]]
+4. [[Building an HttpRequestMessage]]
 5. [[Typical setup]]  
 6. [[Logging]]
 
