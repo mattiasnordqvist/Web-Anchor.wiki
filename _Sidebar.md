@@ -3,11 +3,11 @@
 2. [[Basics]]  
 3. [[Basics pt. 2]]  
 4. [[Building an HttpRequestMessage]]
-5. [[Parameter attributes]]
-6. [[Parameter list attributes]]
-6. [[Typical setup]]  
-7. [[Logging]]  
-8. [[Testing]]  
+4.1 [[Parameter attributes]]
+4.2 [[Parameter list attributes]]
+5. [[Typical setup]]  
+6. [[Logging]]  
+7. [[Testing]]  
 
 ## Under reconstruction (might not be correct)
 
