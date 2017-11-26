@@ -30,3 +30,28 @@ public interface ICustomerApi
     Task<HttpResponseMessage> GetCustomer([Alias("order-by")]string orderBy);
 }
 ```
+
+# Header
+
+You can add headers to your HttpRequestMessage by using the `HeaderAttribute`. The name of the parameter will be used as name for the header. (This is not only for the `Authorization` header. You can use this for any kind of header.)
+
+```csharp
+[Get("resource")]
+Task<HttpResponseMessage> Get([Header] string authorization);
+```
+
+If it happens that you want it safe for refactoring, add a header name to the attribute
+
+```csharp
+[Get("resource")]
+Task<HttpResponseMessage> Get([Header("Authorization")] string auth);
+```
+
+# Authorization
+
+The `AuthorizationAttribute` is a special case of the `HeaderAttribute`. You can use it like this.
+
+```csharp
+[Get("resource")]
+Task<HttpResponseMessage> Get([Authorization] string auth);
+```
