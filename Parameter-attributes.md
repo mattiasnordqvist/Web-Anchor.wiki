@@ -56,6 +56,14 @@ The `AuthorizationAttribute` is a special case of the `HeaderAttribute`. You can
 Task<HttpResponseMessage> Get([Authorization] string auth);
 ```
 
+# Content
+
+The pre-packed `ContentAttribute` is used to denote which parameter should be used as body content, and how it should be serialized. By default it is serialized as JSON using a JsonSerializer from [Newtonsoft](https://www.newtonsoft.com/json), but you can also configure it to serialize to FormUrlEncoded by passing ContentType.FormUrlEncoded to your `ContentAttribute`.
+
+```csharp
+
+```
+
 # Custom Parameter Attributes
 All the attributes above are extending the same class, namely `ParameterTransformerAttribute`. You can create your own implementation if you'd like. Override the `Apply` method and make the changes you desire to the passed `Parameter` object. Here are some examples
 
