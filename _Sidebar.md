@@ -6,8 +6,9 @@
 5. [[Parameter attributes]]
 6. [[Parameter list attributes]]
 6. [[Typical setup]]  
-7. [[Logging]]
-
+7. [[Logging]]  
+8. [[Testing]]  
+9. [[New Release (note to self)]]  
 ## Under reconstruction (might not be correct)
 
 2. Features  
@@ -22,8 +23,5 @@
 3.2.4 [[ParameterListTransformerAttributeTransformer]]  
 3.2.5 [[ParameterTransformerAttributeTransformer]]  
 3.2.6 [[Creating your own Custom Parameter Transformer]]  
-3.3 [[Content serialization]]  
 
-5. [[Testing]]  
-6. [[Contribute]]  
-6.1 [[New Release]]  
+
