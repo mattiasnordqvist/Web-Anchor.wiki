@@ -45,9 +45,11 @@ Any parameters accepted by your method that does not match a placeholder in the 
 ```csharp
 [Get("")]
 Task<List<Post>> GetPosts(int? userId);
+```
 
 By the way... there is nothing stopping you from appending status query parameters directly in the `HttpAttribute`
 
+```csharp
 [Get("?userId=2")]
 Task<List<Post>> GetPosts();
 ```
