@@ -15,9 +15,6 @@
 2.2 [[Url segment substitution]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
-2.8 [[Extensibility]]    
 3.1 [[Parameters transformation]]  
-3.2 [[Default transformers]]  
-3.2.6 [[Creating your own Custom Parameter Transformer]]  
 
 
