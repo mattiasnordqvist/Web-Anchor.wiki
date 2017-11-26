@@ -92,14 +92,28 @@ await api.GetCustomers("new");
 => "api/customer?p_filter=new"
 ```
 
-The `ParameterTransformerAttribute` is actually not only constrained to parameters. It can be used on methods as well. If it is, it will be applied to all parameters in the method.
+The `ParameterTransformerAttribute` is actually not only constrained to parameters. It can be used on methods or the interface as well. If it is used on a method, it will be applied to all parameters in the method. If used on the interface, it will be applied to all parameters in all methods.
 
 ```csharp
 [BaseLocation("api/customer")]
-public interface ICustomerApi2
+public interface ICustomerApi
 {
     [Get("")]
     [Prefix("p_")]
+    Task<HttpResponseMessage> GetCustomers(string filter = null, int? age = null);
+}
+
+await api.GetCustomers("new", 28);
+
+=> "api/customer?p_filter=new&age=28"
+```
+
+```csharp
+[BaseLocation("api/customer")]
+[Prefix("p_")]
+public interface ICustomerApi
+{
+    [Get("")]
     Task<HttpResponseMessage> GetCustomers(string filter = null, int? age = null);
 }
 
