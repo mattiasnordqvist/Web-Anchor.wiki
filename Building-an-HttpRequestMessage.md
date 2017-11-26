@@ -59,7 +59,7 @@ If there is a parameter accepted by your method that is attributed with the `Con
 
 ```csharp
 [Post("")]
-public Task<HttpResponseMessage> PostPost([Content]Post post);
+Task<HttpResponseMessage> PostPost([Content]Post post);
 ```
 
 # Headers
