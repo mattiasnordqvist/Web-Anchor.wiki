@@ -1,4 +1,4 @@
-## Documentation
+## Documentation (v5.0.0)
 1. [[Getting started]]  
 2. [[Basics]]  
 3. [[Basics pt. 2]]  
