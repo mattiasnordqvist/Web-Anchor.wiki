@@ -54,3 +54,21 @@ Some people want the best of two worlds. Watch [this](https://github.com/mattias
 If you are using the `Task<HttpResponseMessage>` variation, a 404 or any other non-successful calls would still just return a HttpResponseMessage. 
 
 However, if you have defined api return types like `Task<Post>` above, any non-successful calls will throw an `ApiException` which contains a reference to the HttpResponseMessage for you to inspect.
+
+# HttpClient
+
+Web Anchor is after all just a wrapper around the HttpClient provided by the .Net framework. Everytime you call `Api.For<YourApi>("http://yourdomain/")`, a new HttpClient is created. You can access and configure this HttpClient as you like.
+
+```csharp
+var api = Api.For<ITypicodeApi>("http://yourdomain/", configure: anchor =>
+{
+    anchor.HttpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("MyProduct", "1.0"));
+});
+```
+
+You say you want to reuse an already existing http client? No problem!
+
+```csharp
+var httpClient = new HttpClient { BaseAddress = new Uri("yourdomain") };
+var api = Api.For<ITypicodeApi>(httpClient)
+```
