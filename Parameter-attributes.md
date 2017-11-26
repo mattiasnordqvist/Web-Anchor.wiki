@@ -89,7 +89,7 @@ public interface ICustomerApi
 
 await api.GetCustomers("new");
 
-=> "api/customer?p_filter=new"
+// => "api/customer?p_filter=new"
 ```
 
 The `ParameterTransformerAttribute` is actually not only constrained to parameters. It can be used on methods or the interface as well. If it is used on a method, it will be applied to all parameters in the method. If used on the interface, it will be applied to all parameters in all methods.
@@ -105,7 +105,7 @@ public interface ICustomerApi
 
 await api.GetCustomers("new", 28);
 
-=> "api/customer?p_filter=new&p_age=28"
+// => "api/customer?p_filter=new&p_age=28"
 ```
 
 ```csharp
@@ -119,7 +119,7 @@ public interface ICustomerApi
 
 await api.GetCustomers("new", 28);
 
-=> "api/customer?p_filter=new&p_age=28"
+// => "api/customer?p_filter=new&p_age=28"
 ```
 
 ## Transformation precedence
@@ -137,7 +137,7 @@ public interface ICustomerApi
 
 await api.GetCustomers("new", 28);
 
-=> "api/customer?f=new&p_age=28"
+// => "api/customer?f=new&p_age=28"
 ```
 
 Another example
@@ -154,5 +154,5 @@ public interface ICustomerApi
 
 await api.GetCustomers("new");
 
-=> "api/customer?api_method_parameter_filter=new"
+// => "api/customer?parameter_method_api_filter=new"
 ```
