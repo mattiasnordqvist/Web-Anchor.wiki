@@ -44,12 +44,13 @@ Any parameters accepted by your method that does not match a placeholder in the 
 
 ```csharp
 [Get("")]
-public Task<List<Post>> GetPosts(int? userId);
+Task<List<Post>> GetPosts(int? userId);
 
 By the way... there is nothing stopping you from appending status query parameters directly in the `HttpAttribute`
 
 [Get("?userId=2")]
-public Task<List<Post>> GetPosts();
+Task<List<Post>> GetPosts();
+```
 
 # Body content
 If there is a parameter accepted by your method that is attributed with the `ContentAttribute`, it will, by default, be serialized as JSON and sent as body content. 
