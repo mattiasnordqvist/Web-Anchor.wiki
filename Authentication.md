@@ -44,26 +44,7 @@ The static header way of doing it requires the authorization header value to be 
 
 One is by applying the a Header-attribute to an argument with the name authorization
 
-```csharp
-[Get("resource")]
-Task<HttpResponseMessage> Get([Header] string authorization);
 
-await api.Get("Basic 79iou342qkras9");
-```
-
-If it happens that you want it safe for refactoring, add a header name to the attribute
-
-```csharp
-[Get("resource")]
-Task<HttpResponseMessage> Get([Header("Authorization")] string auth);
-```
-
-Or use the specialized header
-
-```csharp
-[Get("resource")]
-Task<HttpResponseMessage> Get([Authorization] string auth);
-```
 
 There is also a ParameterListTransformer. Just subclass ApiSettings and drop this in the constructor.
 ```csharp
