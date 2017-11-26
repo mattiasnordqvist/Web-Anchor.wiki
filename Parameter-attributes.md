@@ -55,3 +55,35 @@ The `AuthorizationAttribute` is a special case of the `HeaderAttribute`. You can
 [Get("resource")]
 Task<HttpResponseMessage> Get([Authorization] string auth);
 ```
+
+# Custom Parameter Attributes
+All the attributes above are extending the same class, namely `ParameterTransformerAttribute`. You can create your own implementation if you'd like. Override the `Apply` method and make the changes you desire to the passed `Parameter` object. Here are some examples
+
+## Prefix
+```csharp
+public class PrefixAttribute : ParameterTransformerAttribute
+{
+    private readonly string _prefix;
+
+    public PrefixAttribute(string prefix)
+    {
+        _prefix = prefix;
+    }
+
+    public override void Apply(Parameter parameter)
+    {
+        parameter.Name = _prefix + parameter.SourceParameterInfo.Name;
+    }
+}
+```
+
+This attribute would be prefix the name of the parameter with whatever prefix you pass.
+
+```csharp
+[BaseLocation("api/customer")]
+public interface ICustomerApi
+{
+    [Get("")]
+    Task<HttpResponseMessage> GetCustomers([Prefix("p_")]string filter = null);
+}
+```
