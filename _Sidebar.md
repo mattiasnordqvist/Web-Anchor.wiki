@@ -8,7 +8,7 @@
 6. [[Typical setup]]  
 7. [[Logging]]  
 8. [[Testing]]  
-9. [[New Release (note to self)]]  
+
 ## Under reconstruction (might not be correct)
 
 2. Features  
