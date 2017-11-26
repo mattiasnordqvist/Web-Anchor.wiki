@@ -18,13 +18,13 @@ Third, we have the part you give to your methods through different `HttpAttribut
 
 ```csharp
 [Get("")]
-public Task<List<Post>> GetPosts();
+Task<List<Post>> GetPosts();
 
 [Get("{id}")]
-public Task<Post> GetPost(int id);
+Task<Post> GetPost(int id);
 
 [Delete("{id}")]
-public Task<HttpResponseMessage> DeletePost(int id);
+Task<HttpResponseMessage> DeletePost(int id);
 ```
 
 # Substitutions
