@@ -86,4 +86,8 @@ public interface ICustomerApi
     [Get("")]
     Task<HttpResponseMessage> GetCustomers([Prefix("p_")]string filter = null);
 }
+
+await api.GetCustomers("new");
+
+=> "api/customer?p_filter=new"
 ```
