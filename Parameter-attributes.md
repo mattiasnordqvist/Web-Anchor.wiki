@@ -72,7 +72,7 @@ public class PrefixAttribute : ParameterTransformerAttribute
 
     public override void Apply(Parameter parameter)
     {
-        parameter.Name = _prefix + parameter.SourceParameterInfo.Name;
+        parameter.Name = _prefix + parameter.Name;
     }
 }
 ```
@@ -138,4 +138,21 @@ public interface ICustomerApi
 await api.GetCustomers("new", 28);
 
 => "api/customer?f=new&p_age=28"
+```
+
+Another example
+
+```csharp
+[BaseLocation("api/customer")]
+[Prefix("api_")]
+public interface ICustomerApi
+{
+    [Get("")]
+    [Prefix("method_")]
+    Task<HttpResponseMessage> GetCustomers([Prefix("parameter_")]string filter = null);
+}
+
+await api.GetCustomers("new");
+
+=> "api/customer?api_method_parameter_filter=new"
 ```
