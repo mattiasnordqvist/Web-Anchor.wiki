@@ -11,7 +11,6 @@
 
 2. Features  
 2.2 [[Url segment substitution]]  
-2.5 [[Alias attribute]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
 2.8 [[Extensibility]]    
