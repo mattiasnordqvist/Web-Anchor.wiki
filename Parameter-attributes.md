@@ -59,7 +59,7 @@ Task<HttpResponseMessage> Get([Authorization] string auth);
 # Custom Parameter Attributes
 All the attributes above are extending the same class, namely `ParameterTransformerAttribute`. You can create your own implementation if you'd like. Override the `Apply` method and make the changes you desire to the passed `Parameter` object. Here are some examples
 
-## Prefix
+## Example: Prefix
 ```csharp
 public class PrefixAttribute : ParameterTransformerAttribute
 {
@@ -105,7 +105,7 @@ public interface ICustomerApi
 
 await api.GetCustomers("new", 28);
 
-=> "api/customer?p_filter=new&age=28"
+=> "api/customer?p_filter=new&p_age=28"
 ```
 
 ```csharp
@@ -119,5 +119,23 @@ public interface ICustomerApi
 
 await api.GetCustomers("new", 28);
 
-=> "api/customer?p_filter=new&age=28"
+=> "api/customer?p_filter=new&p_age=28"
+```
+
+## Transformation precedence
+
+How would this work in conjuction with for example the `AliasAttribute`? General rule is that the closer your attribute is to the parameters it affects, the higher precedence it has. That would mean that the `AliasAttribute` would override the `PrefixAttribute` when used on method or interface-level.
+
+```csharp
+[BaseLocation("api/customer")]
+[Prefix("p_")]
+public interface ICustomerApi
+{
+    [Get("")]
+    Task<HttpResponseMessage> GetCustomers([Alias("f")]string filter = null, int? age = null);
+}
+
+await api.GetCustomers("new", 28);
+
+=> "api/customer?f=new&p_age=28"
 ```
