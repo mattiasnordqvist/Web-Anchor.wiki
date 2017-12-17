@@ -32,11 +32,13 @@ Settings in ApiSettings are divided into `Request` and `Response` and typically 
 Defaults to `true`.
 If true, forward slashes will be inserted between the url segment of a `[BaseLocation("api")]` and a `[HttpGet("customers")]` creating an url like `api/customers`. If false, forward slashes must be appended manually at the end of `"api"` or beginning of `"customers"` to get the same result, like `[BaseLocation("api")]` and `[HttpGet("/customers")]`. Otherwise the resulting url would look like `apicustomers`
 
-### FormatFormattables
-Defaults to `true`.
-
 ### TreatUrlSegmentSeparatorsInUrlSegmentSubstitutionsAsUrlSegmentSeparators
 Defaults to `true`.
+When `true` a baselocation like `[BaseLocation("api/v2")]` will create an url like `api/v2`. If false, it would become `api%2Fv2` (the slash is now Url-encoded).
+
+### ParameterToString
+Before any object is inserted into the url or used as header or query-parameter, it must be `ToString()`-ed. The default
+implementation of ParameterToString will format the value like this `value is IFormattable ? ((IFormattable)value).ToString(null, CultureInfo.InvariantCulture) : value.ToString()`. This logic can basically be replaced by whatever you want.
 
 ### ContentSerializer
 Defaults to `new JsonContentSerializer(new Newtonsoft.Json.JsonSerializer())`.
