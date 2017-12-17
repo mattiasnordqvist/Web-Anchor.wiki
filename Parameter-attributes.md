@@ -126,9 +126,24 @@ await api.GetCustomers("new", 28);
 // => "api/customer?p_filter=new&p_age=28"
 ```
 
-## Transformation precedence
+## The Parameter object
+The main objective of a parameter-transformer is to modify the passed Parameter-object. The two most often modified properties of this object are `Name` and `Values`. Another important property is the ParameterType-property, which can have four distinct values. Route, Query, Header or Content. This value indicates how you should interpret the `Values` and also where these values end up in the created request.
 
-How would this work in conjuction with for example the `AliasAttribute`? General rule is that the closer your attribute is to the parameters it affects, the higher precedence it has. That would mean that the `AliasAttribute` would override the `PrefixAttribute` when used on method or interface-level.
+### Route
+The value of a parameter of the `Route` type will replace any `{xxx}` of the url if their name matches "xxx" in this case. Routes can only have one value, so `Parameter.Values` typically contains only one element.
+
+### Query
+The values of a parameter of the `Query` type will be appended to the url as query parameters. `ParameterName` will be put to the left of the equal sign and `ParameterValue` will be put on the right side. If `Values` is a list, how it will be ToString()-ed depends on the chosen `IQueryParamaterListStrategy`. The default is to just repeat the name for multiple values, like this `/api/customers?age=20&age=21`.
+
+### Content
+The value of `Content` (there can only be one content-parameter and that parameter can only have one value) will be serialized and used as body content.
+
+### Header
+The values of a parameter of the `Header` type will be sent as Http Headers. `ParameterName` will be used as Header name and Values as values.
+
+# Transformation precedence
+
+Back to the Prefix-attribute example above. How would this work in conjuction with for example the `AliasAttribute`? General rule is that the closer your attribute is to the parameters it affects, the higher precedence it has. That would mean that the `AliasAttribute` would override the `PrefixAttribute` when used on method or interface-level.
 
 ```csharp
 [BaseLocation("api/customer")]
