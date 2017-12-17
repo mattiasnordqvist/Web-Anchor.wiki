@@ -55,20 +55,27 @@ If you are using the `Task<HttpResponseMessage>` variation, a 404 or any other n
 
 However, if you have defined api return types like `Task<Post>` above, any non-successful calls will throw an `ApiException` which contains a reference to the HttpResponseMessage for you to inspect.
 
-# HttpClient
+# Injectable HttpClient and IDisposable
 
-Web Anchor is after all just a wrapper around the HttpClient provided by the .Net framework. Everytime you call `Api.For<YourApi>("http://yourdomain/")`, a new HttpClient is created. You can access and configure this HttpClient as you like.
+When creating an api like `Api.For<ITypicode>()`, a `HttpClient` is created backstage for you. This `HttpClient` will never be disposed, which could be OK. However, if you want to make sure it is disposed when you're done with your api, you can let your api implement the `IDisposable`-interface and then use it with the `using`-statement.
 
 ```csharp
-var api = Api.For<ITypicodeApi>("http://yourdomain/", configure: anchor =>
+[BaseLocation("posts")]
+public interface ITypicodeApi : IDisposable
 {
-    anchor.HttpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("MyProduct", "1.0"));
-});
+    [Get("")]
+    Task<List<Post>> GetPosts();
+}
+
+using(var api = Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com"))
+{
+    var result = await api.GetPosts();
+}
 ```
 
-You say you want to reuse an already existing http client? No problem!
+Now the backstage HttpClient will disposed when your api is disposed.
 
+Sometimes, you want to use your own HttpClient, because you want to access some of its extension points or be in full control of how it is created and disposed. You can do that! Just pass it in, but be aware that you must dispose it yourself.
 ```csharp
-var httpClient = new HttpClient { BaseAddress = new Uri("yourdomain") };
-var api = Api.For<ITypicodeApi>(httpClient)
+Api.For<ITypicodeApi>(someHttpClient)
 ```
