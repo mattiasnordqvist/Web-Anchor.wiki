@@ -3,11 +3,12 @@
 2. [[Basics]] (Http GET & Base Location)  
 3. [[Basics pt. 2]] (POST/PUT/DELETE, HttpResponseMessage, Exceptions, HttpClient, IDisposable) 
 4. [[Building an HttpRequestMessage]]  
-4.1 [[Parameter attributes]]  
-4.2 [[Parameter list attributes]]  
-5. [[Typical setup]] (Develop/Test/Production & Mocking) 
-6. [[Logging]]  
-7. [[Testing]]  
+5. [[Parameter attributes]]  
+6. [[Parameter list attributes]]  
+7. [[ApiSettings]]
+8. [[Typical setup]] (Develop/Test/Production & Mocking) 
+9. [[Logging]]  
+10. [[Testing]]  
 
 ## Under reconstruction (might not be correct)
 
