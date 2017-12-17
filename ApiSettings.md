@@ -3,7 +3,7 @@ There is another way to modify your api on a higher level, by passing an impleme
 
 ### Subclassing DefaultApiSettings
 ```csharp
-Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com", new MySettings())
+Api.For<ITypicodeApi>("http://jsonplaceholder.typicode.com", new MySettings());
 
 ...
 
