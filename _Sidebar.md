@@ -5,7 +5,7 @@
 4. [[Building an HttpRequestMessage]]  
 4.1 [[Parameter attributes]]  
 4.2 [[Parameter list attributes]]  
-5. [[Typical setup]]  
+5. [[Typical setup]] (Develop/Test/Production & Mocking) 
 6. [[Logging]]  
 7. [[Testing]]  
 
