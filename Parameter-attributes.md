@@ -61,7 +61,7 @@ Task<HttpResponseMessage> Get([Authorization] string auth);
 The pre-packed `ContentAttribute` is used to denote which parameter should be used as body content, and how it should be serialized. By default it is serialized as JSON using a JsonSerializer from [Newtonsoft](https://www.newtonsoft.com/json), but you can also configure it to serialize to FormUrlEncoded by aslo applying the attribute passing `FormUrlEncoded` to your parameter.
 
 # Custom Parameter Attributes
-All the attributes above are extending the same class, namely `ParameterTransformerAttribute`. You can create your own implementation if you'd like. Override the `Apply` method and make the changes you desire to the passed `Parameter` object. Here are some examples
+Some of the attributes above are extending `ParameterTransformerAttribute` and the others are used by ParameterListTransformers (more on them later). You can create your own `ParameterTransformerAttribute`-implementation if you'd like. Override the `Apply` method and make the changes you desire to the passed `Parameter` object. Here are some examples
 
 ## Example: Prefix
 ```csharp
@@ -160,3 +160,6 @@ await api.GetCustomers("new");
 
 // => "api/customer?parameter_method_api_filter=new"
 ```
+
+# Custom ParameterListTransformers and ParameterListTransformerAttributes
+...
