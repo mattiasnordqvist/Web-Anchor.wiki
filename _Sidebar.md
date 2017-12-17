@@ -1,6 +1,6 @@
 ## Documentation (v5.0.0)
 1. [[Getting started]]  
-2. [[Basics]]  
+2. [[Basics]] (Http GET & Base Location)  
 3. [[Basics pt. 2]]  
 4. [[Building an HttpRequestMessage]]  
 4.1 [[Parameter attributes]]  
