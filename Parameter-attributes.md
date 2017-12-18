@@ -143,7 +143,7 @@ The values of a parameter of the `Header` type will be sent as Http Headers. `Pa
 
 # Transformation precedence
 
-Back to the Prefix-attribute example above. How would this work in conjuction with for example the `AliasAttribute`? General rule is that the closer your attribute is to the parameters it affects, the higher precedence it has. That would mean that the `AliasAttribute` would override the `PrefixAttribute` when used on method or interface-level.
+Back to the Prefix-attribute example above. How would this work in conjuction with for example the `AliasAttribute`? General rule is that the closer your attribute is to the parameters it affects, the later it is applied. That would mean that the `AliasAttribute` on parameterlevel would override the `PrefixAttribute` on method or interface-level.
 
 ```csharp
 [BaseLocation("api/customer")]
