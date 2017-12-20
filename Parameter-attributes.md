@@ -177,4 +177,43 @@ await api.GetCustomers("new");
 ```
 
 # Custom ParameterListTransformers and ParameterListTransformerAttributes
-...
+
+It is also possible to transform the entire list of parameters, in case you for example want to add an extra constant parameter to your call, like this:
+
+```csharp
+public class AddApiKeyAttribute : ParameterListTransformerAttribute
+{
+    private readonly object _apiKey;
+
+    public AddApiKeyAttribute(string apiKey)
+    {
+        _apiKey = apiKey;
+    }
+
+    public override IEnumerable<Parameter> Apply(IEnumerable<Parameter> parameters, RequestTransformContext requestTransformContext)
+    {
+        foreach (var p in parameters)
+        {
+            yield return p;
+        }
+        yield return Parameter.CreateQueryParameter("api-key", new[] { _apiKey });
+    }
+}
+```
+
+This kind of transformer cannot be placed on a method parameter, but it can be placed on either a web-anchor-method or a web-anchor-type. If placed on a type, it will be applied to all methods in that type.
+
+You can actually go even further. Say you want to apply this api-key-query-string-parameter to all your requests on all your web-anchor-apis. Then you need to implement the interface `IParameterListTransformer` instead (or actually you don't, because `ParameterListTransformerAttribute` already implements `IParameterListTransformer`) and add it to your custom settings implementation that you supply when you create your apis. Like this:
+
+```csharp
+public class MySettings : DefaultApiSettings
+{
+    public MySettings()
+    {
+        Request.ParameterListTransformers.Add(new AddApiKeyAttribute("myApiKey"));
+    }
+}
+
+ var api = Api.For<IMyApi>("http://myapi.com", new MySettings())
+```
+
