@@ -53,22 +53,23 @@ If the Header is constant, you can do like this:
 [AddHeader("Authorization", "mysecret")]
 Task<HttpResponseMessage> Get();
 ```
-or
-```csharp
-[Get("resource")]
-[AddAuthorization("mysecret")]
-Task<HttpResponseMessage> Get();
-```
 
-# Authorization
 
-The `AuthorizationAttribute` is a special case of the `HeaderAttribute`. You can use it like this.
+# Authorization and AddAuthorization
+
+The `AuthorizationAttribute` and `AddAuthorizationAttribute` is a special case of the `HeaderAttribute`. You can use them like this.
 
 ```csharp
 [Get("resource")]
 Task<HttpResponseMessage> Get([Authorization] string auth);
 ```
 
+or
+```csharp
+[Get("resource")]
+[AddAuthorization("mysecret")]
+Task<HttpResponseMessage> Get();
+```
 # Content
 
 The pre-packed `ContentAttribute` is used to denote which parameter should be used as body content, and how it should be serialized. By default it is serialized as JSON using a JsonSerializer from [Newtonsoft](https://www.newtonsoft.com/json), but you can also configure it to serialize to FormUrlEncoded by aslo applying the attribute passing `FormUrlEncoded` to your parameter.
