@@ -54,6 +54,20 @@ By the way... there is nothing stopping you from appending status query paramete
 Task<List<Post>> GetPosts();
 ```
 
+## Lists of query string parameters
+By default, a query parameter with multiple values will be appended multiple times. Like this:
+
+```csharp
+[Get("customer")]
+Task<List<Customer>> GetCustomers(IEnumerable<string> country);
+
+Api.For<MyApi>("http://myapi.com").GetCustomers(new[] { "SE", "EN" });
+
+// -> HTTP GET http://myapi.com//customer?country=SE&country=EN
+```
+
+This can be changed in ApiSettings. See QueryParamaterListStrategy [ApiSettings](#QueryParamaterListStrategy).
+
 # Body content
 If there is a parameter accepted by your method that is attributed with the `ContentAttribute`, it will, by default, be serialized as JSON and sent as body content. 
 
