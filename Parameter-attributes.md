@@ -176,7 +176,7 @@ await api.GetCustomers("new");
 // => "api/customer?parameter_method_api_filter=new"
 ```
 
-# Custom ParameterListTransformers and ParameterListTransformerAttributes
+# Custom ParameterListTransformerAttributes and ParameterListTransformers
 
 It is also possible to transform the entire list of parameters, in case you for example want to add an extra constant parameter to your call, like this:
 
