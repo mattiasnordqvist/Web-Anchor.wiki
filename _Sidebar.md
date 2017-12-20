@@ -12,8 +12,6 @@
 
 ## Under reconstruction (might not be correct)
 
-2. Features  
-2.2 [[Url segment substitution]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
 
