@@ -69,3 +69,6 @@ Parameters attributed with the `HeaderAttribute` will become headers in the http
 [Get("resource")]
 Task<HttpResponseMessage> Get([Header] string authorization);
 ```
+
+# URL Encoding
+One last thing. We URL encode anything that will eventually end up in the url. So if you pass in for example "Hello there" as a parameter for url segment substitution, Hello%20there is what will be put in the URL. This is fine most times, but we make one exception to this rule. In the example above, if you pass messages/sent as resource, we will not replace the / with %2F. If you wish to change this default behaviour, there is an option available in the IApiSettings. See EncodeUrlSegmentSeparatorsInUrlSegmentSubstitutions in [[ApiSettings]].
