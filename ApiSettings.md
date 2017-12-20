@@ -32,9 +32,9 @@ Settings in ApiSettings are divided into `Request` and `Response` and typically 
 Defaults to `true`.
 If true, forward slashes will be inserted between the url segment of a `[BaseLocation("api")]` and a `[HttpGet("customers")]` creating an url like `api/customers`. If false, forward slashes must be appended manually at the end of `"api"` or beginning of `"customers"` to get the same result, like `[BaseLocation("api")]` and `[HttpGet("/customers")]`. Otherwise the resulting url would look like `apicustomers`
 
-### TreatUrlSegmentSeparatorsInUrlSegmentSubstitutionsAsUrlSegmentSeparators
-Defaults to `true`.
-When `true` a baselocation like `[BaseLocation("api/v2")]` will create an url like `api/v2`. If false, it would become `api%2Fv2` (the slash is now Url-encoded).
+### EncodeUrlSegmentSeparatorsInUrlSegmentSubstitutions
+Defaults to `false`.
+When `false` a baselocation like `[BaseLocation("api/v2")]` will create an url like `api/v2`. If true, it would become `api%2Fv2` (the slash is now Url-encoded).
 
 ### ParameterValueFormatter
 Before any parameter object is inserted into the url or used as header or query-parameter, it must be `ToString()`-ed. The default implementation DefaultParameterValueFormatter will format the value with Invariant Culture if it is `IFormattable`. Otherwise, normal `ToString()` will be applied. (this string will later be urlencoded if needed, you don't have to worry about that). 
