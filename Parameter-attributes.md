@@ -47,6 +47,19 @@ If it happens that you want it safe for refactoring, add a header name to the at
 Task<HttpResponseMessage> Get([Header("Authorization")] string auth);
 ```
 
+If the Header is constant, you can do like this:
+```csharp
+[Get("resource")]
+[AddHeader("Authorization", "mysecret")]
+Task<HttpResponseMessage> Get();
+```
+or
+```csharp
+[Get("resource")]
+[AddAuthorization("mysecret")]
+Task<HttpResponseMessage> Get();
+```
+
 # Authorization
 
 The `AuthorizationAttribute` is a special case of the `HeaderAttribute`. You can use it like this.
