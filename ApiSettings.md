@@ -52,6 +52,22 @@ public class MySettings : DefaultApiSettings
 
 ```
 
+### QueryParameterListStrategy
+Defaults to `NormalQueryParamaterListStrategy`. This setting defined how parameters that are lists are handled. By default, a query parameter with multiple values will be appended multiple times. Like this:
+
+```csharp
+[Get("customer")]
+Task<List<Customer>> GetCustomers(IEnumerable<string> country);
+
+Api.For<MyApi>("http://myapi.com").GetCustomers(new[] { "SE", "EN" });
+
+// -> HTTP GET http://myapi.com//customer?country=SE&country=EN
+```
+
+This can be changed by implementing your own `IQueryParamaterListStrategy`. There is another prepacked implementation of this interface called DelimitedQueryParamaterListStrategy which would generate an url like
+
+HTTP GET http://myapi.com//customer?country=SE,EN
+
 ### ContentSerializer
 Defaults to `new JsonContentSerializer(new Newtonsoft.Json.JsonSerializer())`. The content serializer is responsible for turning your [Content]-objects into body content.
 
