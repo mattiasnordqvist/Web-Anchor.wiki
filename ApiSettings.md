@@ -52,9 +52,15 @@ public class MySettings : DefaultApiSettings
 
 ```
 
-
-
 ### ContentSerializer
-Defaults to `new JsonContentSerializer(new Newtonsoft.Json.JsonSerializer())`.
+Defaults to `new JsonContentSerializer(new Newtonsoft.Json.JsonSerializer())`. The content serializer is responsible for turning your [Content]-objects into body content.
 
 ### ParameterListTransformers
+ParameterListTransformers has been discussed already in the previous section ([[Parameter attributes]]). Worth mentioning here is that the list of parameterlisttransformers by default consist of two transformers. 
+
+The first one is the `ParameterCreatorTransformer` which starts with an empty list of parameters and returns a new list of parameters based upon parameters passed to your method. At this time, a parameter will get a parametertype of `Content` if it has the [Content]-attribute, `Header` if it has the [Header]-attribute, `Route` if its name matches any replacable section in the url-template, and otherwise `Query`. You can change their type later through attributes, but webanchor will NOT change their types automatically again. Say if you change a query-parameter's name so that it suddenly matches a route-segment-substitution, Web Anchor will not change the parameter's type to `Route`.
+The second parameterlisttransformer is the `AttributesTransformer` which enables parameter attribute transforming. See the section about `Alias` or the `Prefix`-example in this section: [[Parameter attributes]].  
+
+## Response
+
+This part is subject to change in near future so I won't bother writing about it's current state.
