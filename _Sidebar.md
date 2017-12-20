@@ -10,8 +10,3 @@
 9. [[Testing]]  
 10. [[Generic Api]]
 
-## Under reconstruction (might not be correct)
-
-2.7 [[Authentication]]  
-
-
