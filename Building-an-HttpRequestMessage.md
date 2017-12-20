@@ -66,7 +66,7 @@ Api.For<MyApi>("http://myapi.com").GetCustomers(new[] { "SE", "EN" });
 // -> HTTP GET http://myapi.com//customer?country=SE&country=EN
 ```
 
-This can be changed in ApiSettings. See QueryParamaterListStrategy [[ApiSettings]](#queryparamaterliststrategy).
+This can be changed in ApiSettings. See QueryParamaterListStrategy [[ApiSettings](#queryparamaterliststrategy)].
 
 # Body content
 If there is a parameter accepted by your method that is attributed with the `ContentAttribute`, it will, by default, be serialized as JSON and sent as body content. 
