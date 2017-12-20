@@ -36,9 +36,23 @@ If true, forward slashes will be inserted between the url segment of a `[BaseLoc
 Defaults to `true`.
 When `true` a baselocation like `[BaseLocation("api/v2")]` will create an url like `api/v2`. If false, it would become `api%2Fv2` (the slash is now Url-encoded).
 
-### ParameterToString
-Before any object is inserted into the url or used as header or query-parameter, it must be `ToString()`-ed. The default
-implementation of ParameterToString will format the value like this `value is IFormattable ? ((IFormattable)value).ToString(null, CultureInfo.InvariantCulture) : value.ToString()`. This logic can basically be replaced by whatever you want.
+### ParameterValueFormatter
+Before any parameter object is inserted into the url or used as header or query-parameter, it must be `ToString()`-ed. The default implementation DefaultParameterValueFormatter will format the value with Invariant Culture if it is `IFormattable`. Otherwise, normal `ToString()` will be applied. (this string will later be urlencoded if needed, you don't have to worry about that). 
+
+You can change the behaviour of the DefaultParameterValueFormatter by turning it off or using another culture, or you can replace it with your own by implementing `IParameterValueFormatter`. Here is an example on how you change culture of the existing one.
+
+```csharp
+public class MySettings : DefaultApiSettings
+{
+    public MySettings()
+    {
+        ((DefaultParameterValueFormatter)Request.ParameterValueFormatter).CultureInfo = CultureInfo.GetCultureInfo("sv-SE");
+    }
+}
+
+```
+
+
 
 ### ContentSerializer
 Defaults to `new JsonContentSerializer(new Newtonsoft.Json.JsonSerializer())`.
