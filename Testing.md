@@ -79,17 +79,31 @@ public interface ICustomerApi
     [Get("{id}")]
     Task<Customer> GetCustomer(int id);
 }
+
+public class Customer
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
 ```
 
 Wanna see that your customer is deserialized correctly?
 
 ```csharp
-var response = new HttpResponseMessage(HttpStatusCode.OK)
+[TestFixture]
+public class MyTests : WebAnchorTest
 {
-    Content = new StringContent(@"{id: 9, name: ""Captain Falcon""}", Encoding.UTF8, "application/json")
-};
+    [Test]
+    public async Task MyTest()
+    {
+        var response = new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(@"{id: 9, name: ""Captain Falcon""}", Encoding.UTF8, "application/json")
+        };
+    }
+}
 
-var result = await GetResponse<ITestApi, Task<Customer>>(api => api.GetCustomer(9), response);
+var result = await GetResponse<ICustomerApi, Task<Customer>>(api => api.GetCustomer(9), response);
 Assert.AreEqual("Captain Falcon", result.Name);
 Assert.AreEqual(9, result.Id);
 ```
