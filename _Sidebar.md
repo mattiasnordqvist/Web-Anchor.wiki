@@ -16,6 +16,5 @@
 2.2 [[Url segment substitution]]  
 2.6 [[List parameters]]  
 2.7 [[Authentication]]  
-3.1 [[Parameters transformation]]  
 
 
