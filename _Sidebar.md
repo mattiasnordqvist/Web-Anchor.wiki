@@ -12,7 +12,6 @@
 
 ## Under reconstruction (might not be correct)
 
-2.6 [[List parameters]]  
 2.7 [[Authentication]]  
 
 
