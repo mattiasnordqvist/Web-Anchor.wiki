@@ -12,24 +12,30 @@ This class (WebAnchorTest) is a class that I let my own test-classes derive from
 Say I have a created a transformer that always appends a constant query string parameter
 
 ```csharp
-public class AddExtraParameterTransformer : ParameterListTransformerBase
+public class AddExtraParameterTransformer : IParameterListTransformer
 {
-    public override IEnumerable<Parameter> TransformParameters(IEnumerable<Parameter> parameters, ParameterTransformContext parameterTransformContext)
+    public IEnumerable<Parameter> Apply(IEnumerable<Parameter> parameters, RequestTransformContext requestTransformContext)
     {
-        var parameterList = parameters.ToList();
-        parameterList.Add(new Parameter(null, 3, ParameterType.Query) { Name = "extra", Value = 3});
-        return parameterList;
+        foreach (var p in parameters)
+        {
+            yield return p;
+        }
+        yield return Parameter.CreateQueryParameter("extra", new object[] { 3 });
+    }
+
+    public void ValidateApi(Type type)
+    {
     }
 }
 ```
 
 And my settings look like this
 ```csharp
-public class AddExtraParameterSettings : ApiSettings
+public class AddExtraParameterSettings : DefaultApiSettings
 {
     public AddExtraParameterSettings()
     {
-        base.ParameterListTransformers.Add(new AddExtraParameterTransformer());
+        Request.ParameterListTransformers.Add(new AddExtraParameterTransformer());
     }
 }
 ```
@@ -45,13 +51,22 @@ public interface ICustomerApi
 }
 ```
 
-you can test it like this
+you can test it like this, using NUnit.
 ```csharp
-TestTheRequest<ICustomerApi>(api => api.GetCustomers("test"), m =>
+[TestFixture]
+public class MyTests : WebAnchorTest
 {
-    Assert.AreEqual(HttpMethod.Get, m.Method);
-    Assert.AreEqual("api/customer?filter=test&extra=3", m.RequestUri.ToString());
-}, settings: new AddExtraParameterSettings());
+    [Test]
+    public void MyTest()
+    {
+        TestTheRequest<ICustomerApi>(api => api.GetCustomers("test"), m =>
+        {
+            Assert.AreEqual(HttpMethod.Get, m.Method);
+            Assert.AreEqual("api/customer?filter=test&extra=3", m.RequestUri.ToString());
+        }, settings: new AddExtraParameterSettings());
+    }
+}
+
 ```
 # Testing the Response
 
