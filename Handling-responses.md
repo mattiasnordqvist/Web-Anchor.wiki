@@ -1,15 +1,15 @@
 You can declare the return type of your api methods in four different ways.
 
-# Task<YourObject>
+# Task\<YourObject\>
 The content of the HttpResponseMessage will be deserialized into YourObject. Throws ApiExceotion on all ResponseMessages that are not successful.
 
-# Task<HttpResponseMessage>
+# Task\<HttpResponseMessage\>
 Return the responsemessage as it is. Does not throw exceptions on non-success status codes.
 
 # Task
 Drops the responsemessage and just returns the Task for when you just don't care about the response. Throws ApiExceotion on all ResponseMessages that are not successful.
 
-# Task<Stream>
+# Task\<Stream\>
 Returns a stream of the content of the response. Throws ApiExceotion on all ResponseMessages that are not successful.
 
 Example usage:
