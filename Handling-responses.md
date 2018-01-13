@@ -11,7 +11,7 @@ Drops the responsemessage and just returns the Task for when you just don't care
 
 # Task\<Stream\>
 Returns a stream of the content of the response. Throws ApiExceotion on all ResponseMessages that are not successful.
-
+NB! Don't forget to dispose the stream! Otherwise the connection will be left hanging which is basically gonna stop you from doing more than 2 requests before things starts hanging. (https://msdn.microsoft.com/en-us/library/system.net.servicepointmanager.defaultconnectionlimit(v=vs.110).aspx)
 Example usage:
 ```csharp
 public interface IFileApi
