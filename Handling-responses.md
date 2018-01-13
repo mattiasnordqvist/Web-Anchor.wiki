@@ -21,7 +21,9 @@ public interface IFileApi
 }
 
 var api = Api.For<IFileApi>("https://upload.wikimedia.org");
-var file = await api.GetFile();
-var fileInfo = File.Create("GreatBritain.jpg");
-await file.CopyToAsync(fileInfo);
+using(var file = await api.GetFile())
+{
+    var fileInfo = File.Create("GreatBritain.jpg");
+    await file.CopyToAsync(fileInfo);
+}
 ```
