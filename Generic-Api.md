@@ -25,7 +25,7 @@ public interface IAnyResourceApi<T>
     Task<T> Put(int id, T t);
 
     [Delete()]
-    Task<HttpResponseMessage> Delete(int id);
+    Task Delete(int id);
 }
 
 public class UseGenericTypeAsURLResourceAttribute : ParameterListTransformerAttribute
