@@ -1,16 +1,16 @@
 You can declare the return type of your api methods in four different ways.
 
 # Task\<YourObject\>
-The content of the HttpResponseMessage will be deserialized into YourObject. Throws ApiExceotion on all ResponseMessages that are not successful.
+The content of the HttpResponseMessage will be deserialized into YourObject. Throws ApiException on all ResponseMessages that are not successful.
 
 # Task\<HttpResponseMessage\>
 Return the responsemessage as it is. Does not throw exceptions on non-success status codes.
 
 # Task
-Drops the responsemessage and just returns the Task for when you just don't care about the response. Throws ApiExceotion on all ResponseMessages that are not successful.
+Drops the responsemessage and just returns the Task for when you just don't care about the response. Throws ApiException on all ResponseMessages that are not successful.
 
 # Task\<Stream\>
-Returns a stream of the content of the response. Throws ApiExceotion on all ResponseMessages that are not successful.
+Returns a stream of the content of the response. Throws ApiException on all ResponseMessages that are not successful.
 NB! Don't forget to dispose the stream! Otherwise the connection will be left hanging which is basically gonna stop you from doing more than 2 requests before things starts hanging. (https://msdn.microsoft.com/en-us/library/system.net.servicepointmanager.defaultconnectionlimit(v=vs.110).aspx)
 Example usage:
 ```csharp
